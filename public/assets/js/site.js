@@ -141,6 +141,118 @@
     });
   }
 
+  /* ------------------------------------------------------- track list */
+  /* Drives the Spotify embed through its iFrame API so choosing a track,
+     pausing and moving on all happen here instead of in Spotify's own UI.
+     Gotcha: createController REPLACES the element it is given, so the new
+     iframe has to be re-labelled and re-sandboxed as it appears. */
+
+  var list = document.getElementById('tracklist');
+  var frame = document.getElementById('spotify-player');
+  var status = document.getElementById('player-status');
+
+  if (list && frame && frame.parentNode) {
+    var buttons = Array.prototype.slice.call(list.querySelectorAll('.track'));
+    var titles = buttons.map(function (b) {
+      return (b.getAttribute('aria-label') || '').replace(/^Play /, '');
+    });
+    var controller = null;
+    var current = -1;
+    var advancing = false;
+    var lastState = '';
+
+    var say = function (msg) { if (status) { status.textContent = msg; } };
+
+    var paint = function (index, state) {
+      buttons.forEach(function (b, i) {
+        var on = i === index;
+        b.setAttribute('aria-current', on ? 'true' : 'false');
+        b.setAttribute('aria-label', (on && state === 'Playing' ? 'Pause ' : 'Play ') + titles[i]);
+        b.querySelector('.track-state').textContent = on ? state : '';
+      });
+    };
+
+    var select = function (index) {
+      if (!controller) { return; }
+      current = index;
+      lastState = '';
+      paint(index, 'Loading');
+      say('Loading ' + titles[index]);
+      controller.loadUri(buttons[index].getAttribute('data-uri'));
+      controller.play();
+    };
+
+    list.addEventListener('click', function (e) {
+      var btn = e.target.closest('.track');
+      if (!btn || !controller) { return; }
+      var index = buttons.indexOf(btn);
+      if (index === current) { controller.togglePlay(); return; }
+      select(index);
+    });
+
+    // Re-label and re-sandbox the iframe the API swaps in.
+    var dress = function (node) {
+      if (!node || node.tagName !== 'IFRAME') { return; }
+      node.id = 'spotify-player';
+      node.title = 'Spotify player: Hold On To Love by Brenda Reynolds';
+      node.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation');
+    };
+    new MutationObserver(function (records) {
+      records.forEach(function (r) {
+        Array.prototype.forEach.call(r.addedNodes, dress);
+      });
+    }).observe(frame.parentNode, { childList: true });
+
+    window.onSpotifyIframeApiReady = function (IFrameAPI) {
+      IFrameAPI.createController(
+        frame,
+        { uri: buttons[0].getAttribute('data-uri'), width: '100%', height: '80' },
+        function (EmbedController) {
+          controller = EmbedController;
+          list.hidden = false;
+          paint(-1, '');
+
+          EmbedController.addListener('playback_update', function (e) {
+            var d = (e && e.data) || {};
+            if (current < 0) { return; }
+
+            // This fires several times a second. Repainting every time rewrites
+            // the live region with the same sentence, which screen readers
+            // re-announce, so only act when the state has actually changed.
+            var state = current + '|' + (d.isPaused ? 'p' : 'x');
+            if (state !== lastState) {
+              lastState = state;
+              paint(current, d.isPaused ? 'Paused' : 'Playing');
+              say((d.isPaused ? 'Paused ' : 'Playing ') + titles[current]);
+            }
+
+            // Run on into the next track rather than stopping dead.
+            var ended = d.duration && d.position >= d.duration - 400;
+            if (ended && !d.isPaused && !advancing) {
+              if (current < buttons.length - 1) {
+                advancing = true;
+                select(current + 1);
+                setTimeout(function () { advancing = false; }, 1500);
+              } else {
+                // Nothing left to run on to. The embed stops without reporting
+                // isPaused, so without this the row would keep claiming to play.
+                paint(current, 'Ended');
+                say('Finished ' + titles[current] + '. End of the EP.');
+                current = -1;
+                lastState = '';
+              }
+            }
+          });
+        }
+      );
+    };
+
+    var api = document.createElement('script');
+    api.src = 'https://open.spotify.com/embed/iframe-api/v1';
+    api.async = true;
+    document.head.appendChild(api);
+  }
+
   /* ---------------------------------------------------------- footer year */
 
   var year = document.getElementById('year');

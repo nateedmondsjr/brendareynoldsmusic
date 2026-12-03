@@ -412,6 +412,59 @@ main[id], section[id] { scroll-margin-top: 5.5rem; }
   margin-bottom: 1rem;
 }
 .player-frame { max-width: 44rem; }
+
+/* Track list. Hidden in the markup, unhidden by script once the controller
+   exists, so a visitor without JS keeps the full embed instead of an inert list. */
+.tracklist[hidden] { display: none; }
+.tracklist {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  max-width: 44rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.tracklist li + li { border-top: 1px solid var(--line-soft); }
+.track {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  min-height: 3rem;              /* clears the 24px target minimum with room to spare */
+  padding: 0.6rem 1.1rem;
+  background: none;
+  border: 0;
+  color: var(--cream);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.track:hover { background: rgba(212, 162, 76, 0.08); }
+.track[aria-current="true"] { background: rgba(212, 162, 76, 0.13); color: var(--gold-bright); }
+.track-num {
+  flex: none;
+  width: 1.25rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.track[aria-current="true"] .track-num { color: var(--gold); }
+.track-name { font-size: 0.9375rem; line-height: 1.35; }
+.track-sub {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+.track-state {
+  margin-left: auto;
+  flex: none;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
 .player iframe {
   border: 1px solid var(--line);
   border-radius: 12px;

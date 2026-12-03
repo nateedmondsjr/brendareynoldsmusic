@@ -696,3 +696,74 @@ failure mode the `h1` had.
 polls before revalidating. Re-run against the live URL afterwards: static
 structure, pass 1, pass 2, pass 3, runtime and the layout suite all clean, no
 console errors.
+
+## 2026-12-03 — Own track list driving the Spotify embed
+
+### Why
+
+The owner reported that on desktop, pausing inside the embed surfaced a Spotify
+window they had to close before they could pick another song.
+
+Measured inside the live embed: four outbound links to
+`open.spotify.com/...?go=1`, one of them the Spotify logo at (654,31) -- a
+**24x22px** target about 100px above the 48px transport button -- plus the
+album title, the artist name, and a full-width "Play on Spotify" bar at y=971
+that our 700px window clipped but which still existed.
+
+Clicking play then pause **logged out** does not navigate anywhere; verified.
+So the behaviour is logged-in only and could not be reproduced here. Two
+candidates remain: a mis-click on one of those links, or Spotify handing
+logged-in playback to the installed desktop app. The second is widely reported
+and has no official fix.
+
+### What was built
+
+Our own nine-row track list drives the embed through Spotify's
+[iFrame API](https://developer.spotify.com/documentation/embeds/references/iframe-api).
+Track URIs were read out of the embed's own payload. The embed becomes an 80px
+transport bar instead of a 700px panel, and it keeps Spotify's branding visible
+-- the conservative reading of their embed terms, which were **not** read.
+
+- `sandbox="allow-scripts allow-same-origin allow-presentation"` on the embed.
+  Without `allow-top-navigation` or `allow-popups` that frame cannot navigate
+  the page away or open a window. Verified that playback still works both with
+  the plain embed and with the API-created one.
+- The list is `hidden` in the markup and unhidden only once a controller
+  exists, so with JS off the full 700px embed remains the whole experience.
+  Verified with JavaScript disabled.
+- `createController` **replaces** the element it is given, so a MutationObserver
+  re-applies the id, title and sandbox to the iframe Spotify swaps in.
+- Each row is a button named "Play <title>", becoming "Pause <title>" while it
+  plays; `aria-current` marks the active row; a visually hidden `role="status"`
+  region announces changes. Keyboard verified: Enter starts, Space pauses,
+  Tab moves on.
+- Tracks run on into the next one automatically.
+
+### Three-pass bug review of the new code
+
+**Pass 1 found two real defects, both fixed:**
+
+1. `playback_update` fires several times a second, and the handler repainted
+   and rewrote the live region every time: **12 rewrites in 10 seconds for 2
+   distinct messages**, which screen readers re-announce. Now gated on an
+   actual state change -- 12 rewrites became 2, and aria writes 108 became 18.
+   Pause and resume still announce.
+2. When the **last** track's preview ran out, its row kept saying "Playing"
+   indefinitely. The embed stops without ever setting `isPaused`, so the state
+   key never changed and nothing repainted. The end of the list now paints
+   "Ended" and announces it, and the list stays usable afterwards. Confirmed by
+   letting a preview actually run out, not by reasoning about it.
+
+**Pass 2:** clean at 1440 / 1100 / 768 / 375 / 320. No clipped rows, no row
+under the 24px target minimum, tallest row 73px at 320px.
+
+**Pass 3:** no duplicate ids after the iframe swap, still one iframe, still six
+outbound anchors, no console errors or popups. Static, accessibility, content
+and runtime suites all clean.
+
+### Still unresolved
+
+Logged-out visitors get **30-second previews** (`duration: 29713 ms`); that was
+already true. And if the owner's problem is the desktop-app handoff rather than
+a mis-click, this change may not fix it -- Spotify still decides where the audio
+plays. Self-hosting the audio is the only certain fix and needs the files.
