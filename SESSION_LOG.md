@@ -558,3 +558,21 @@ reset when the viewport leaves the breakpoint. Anchored sections clear the
 sticky header (112px at 375px wide). Live 404 returns a real 404 and renders
 styled with Fraunces. Every other outbound link resolves 200. No JS errors in
 any pass.
+
+## 2026-12-03 — Deployed 5c8d687
+
+Pushed to `main`; Cloudflare Workers picked it up. The edge served the previous
+build for the first two polls, then revalidated — all three changed markers
+confirmed live (JSON-LD `image`, `404.html` `tabindex="-1"`,
+`removeAttribute('src')` in site.js). Re-verified against the live URL with the
+same client that does the checking: 10/10 layout checks pass, 12/12 runtime
+checks pass, no console errors, 404 route returns a real 404 status.
+
+Still open, both needing the owner's input: `brendareynolds.hearnow.com` 404s
+and is linked 3x including the primary "All platforms" CTA, and
+`instagram.com/brendareyn/` reports "Profile isn't available" (social list plus
+JSON-LD `sameAs`). No replacement URLs guessed. Separately, the page ships
+3.46 MB of images with gallery thumbnails up to 6.1x their displayed size;
+~600px derivatives with `srcset` would save roughly 2 MB, and
+`label-we-got-the-funk-1979.png` must go to WebP rather than JPEG because it
+has genuine alpha.
