@@ -411,7 +411,37 @@ main[id], section[id] { scroll-margin-top: 5.5rem; }
   max-width: 60ch;
   margin-bottom: 1rem;
 }
-.player-frame { max-width: 44rem; }
+.player-layout { max-width: 44rem; }
+.player-frame { min-width: 0; }
+
+/* Spotify reserves about 48px under its card and re-measures if the iframe is
+   shortened, dropping to a smaller card. So the wrapper crops instead: the
+   iframe still reports 280px and draws its 232px card, and the slack is hidden.
+   Only once script has taken over -- the no-JS fallback is the 700px embed. */
+.player.is-live .player-frame {
+  height: 232px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.player.is-live .player-frame iframe { border-radius: 12px 12px 0 0; }
+
+/* Side by side only once there is room for a 20rem panel beside a readable
+   list, and only when script has taken over: the no-JS fallback is the full
+   album embed, which needs the whole width. */
+@media (min-width: 62rem) {
+  .player.is-split .player-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: start;
+    max-width: 62rem;
+  }
+  .player.is-split .player-frame {
+    position: sticky;
+    top: 5.5rem;          /* clears the 4.5rem sticky header */
+  }
+  .player.is-split .tracklist { margin-bottom: 0; }
+}
 
 /* Track list. Hidden in the markup, unhidden by script once the controller
    exists, so a visitor without JS keeps the full embed instead of an inert list. */

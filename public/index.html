@@ -172,97 +172,100 @@
         </div>
       </article>
 
-      <!-- Player. The track list is hidden in the markup and unhidden by script:
-           without JS the full Spotify embed below is the whole experience. -->
-      <div class="player">
+      <!-- Player. The track list is hidden in the markup and unhidden by script;
+           the split layout is a script-only class too, so without JS this stays
+           the single full-width Spotify embed it has always been. -->
+      <div class="player" id="player">
         <h3 class="player-heading" id="player-heading">Listen to the EP</h3>
         <p class="player-note">Choose any track to play it here on the page. Each one runs
         on into the next.</p>
 
-        <ol class="tracklist" id="tracklist" aria-labelledby="player-heading" hidden>
-          <li>
-            <button type="button" class="track" data-uri="spotify:track:2itF2UShDQjF2lHpxI8uGj"
-                    aria-label="Play Only Baby (feat. Rohn Lawrence)">
-              <span class="track-num" aria-hidden="true">1</span>
-              <span class="track-name">Only Baby<span class="track-sub">feat. Rohn Lawrence</span></span>
-              <span class="track-state" aria-hidden="true"></span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="track" data-uri="spotify:track:6EKhOq4rD6gS1RYwEx8sd4"
-                    aria-label="Play Hold on to Love (feat. Bob Baldwin)">
-              <span class="track-num" aria-hidden="true">2</span>
-              <span class="track-name">Hold on to Love<span class="track-sub">feat. Bob Baldwin</span></span>
-              <span class="track-state" aria-hidden="true"></span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="track" data-uri="spotify:track:6E9UKtrMNb5a17engYSXDL"
-                    aria-label="Play You’ll Never Know a Lover (feat. Marion Meadows)">
-              <span class="track-num" aria-hidden="true">3</span>
-              <span class="track-name">You&rsquo;ll Never Know a Lover<span class="track-sub">feat. Marion Meadows</span></span>
-              <span class="track-state" aria-hidden="true"></span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="track" data-uri="spotify:track:2sLRA2XyEXJgghJRQviv9i"
-                    aria-label="Play We Got the Funk 3000">
-              <span class="track-num" aria-hidden="true">4</span>
-              <span class="track-name">We Got the Funk 3000</span>
-              <span class="track-state" aria-hidden="true"></span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="track" data-uri="spotify:track:6mFiL1UgpBwKfpBkkJSqrr"
-                    aria-label="Play We Got the Funk 3000 (Rap Version, feat. Antonio Hinton)">
-              <span class="track-num" aria-hidden="true">5</span>
-              <span class="track-name">We Got the Funk 3000<span class="track-sub">Rap Version, feat. Antonio Hinton</span></span>
-              <span class="track-state" aria-hidden="true"></span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="track" data-uri="spotify:track:6Wwn5Qfqb0xBA1LKaY7ycO"
-                    aria-label="Play We Got the Funk 3000 (Uppa Room Mix, feat. Dennis Johnson)">
-              <span class="track-num" aria-hidden="true">6</span>
-              <span class="track-name">We Got the Funk 3000<span class="track-sub">Uppa Room Mix, feat. Dennis Johnson</span></span>
-              <span class="track-state" aria-hidden="true"></span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="track" data-uri="spotify:track:2dILrsMh9hTAUyMKXmAoQR"
-                    aria-label="Play We Got the Funk 3000 (Radio Edit)">
-              <span class="track-num" aria-hidden="true">7</span>
-              <span class="track-name">We Got the Funk 3000<span class="track-sub">Radio Edit</span></span>
-              <span class="track-state" aria-hidden="true"></span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="track" data-uri="spotify:track:2bqyDOohcqngyXo57GQcHz"
-                    aria-label="Play We Got the Funk 3000 (Instrumental)">
-              <span class="track-num" aria-hidden="true">8</span>
-              <span class="track-name">We Got the Funk 3000<span class="track-sub">Instrumental</span></span>
-              <span class="track-state" aria-hidden="true"></span>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="track" data-uri="spotify:track:5jFl3msbR5ccCHjol5LKLI"
-                    aria-label="Play You’ll Never Know a Lover (Radio Edit)">
-              <span class="track-num" aria-hidden="true">9</span>
-              <span class="track-name">You&rsquo;ll Never Know a Lover<span class="track-sub">Radio Edit</span></span>
-              <span class="track-state" aria-hidden="true"></span>
-            </button>
-          </li>
-        </ol>
-
         <p class="vh" id="player-status" role="status" aria-live="polite"></p>
 
-        <div class="player-frame">
-          <iframe id="spotify-player"
-            title="Spotify player: Hold On To Love by Brenda Reynolds"
-            src="https://open.spotify.com/embed/album/1E9dH77CSFJzD3wiVqweab?theme=0"
-            width="100%" height="700" loading="lazy"
-            sandbox="allow-scripts allow-same-origin allow-presentation"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        <div class="player-layout">
+          <ol class="tracklist" id="tracklist" aria-labelledby="player-heading" hidden>
+            <li>
+              <button type="button" class="track" data-uri="spotify:track:2itF2UShDQjF2lHpxI8uGj"
+                      aria-label="Play Only Baby (feat. Rohn Lawrence)">
+                <span class="track-num" aria-hidden="true">1</span>
+                <span class="track-name">Only Baby<span class="track-sub">feat. Rohn Lawrence</span></span>
+                <span class="track-state" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="track" data-uri="spotify:track:6EKhOq4rD6gS1RYwEx8sd4"
+                      aria-label="Play Hold on to Love (feat. Bob Baldwin)">
+                <span class="track-num" aria-hidden="true">2</span>
+                <span class="track-name">Hold on to Love<span class="track-sub">feat. Bob Baldwin</span></span>
+                <span class="track-state" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="track" data-uri="spotify:track:6E9UKtrMNb5a17engYSXDL"
+                      aria-label="Play You’ll Never Know a Lover (feat. Marion Meadows)">
+                <span class="track-num" aria-hidden="true">3</span>
+                <span class="track-name">You&rsquo;ll Never Know a Lover<span class="track-sub">feat. Marion Meadows</span></span>
+                <span class="track-state" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="track" data-uri="spotify:track:2sLRA2XyEXJgghJRQviv9i"
+                      aria-label="Play We Got the Funk 3000">
+                <span class="track-num" aria-hidden="true">4</span>
+                <span class="track-name">We Got the Funk 3000</span>
+                <span class="track-state" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="track" data-uri="spotify:track:6mFiL1UgpBwKfpBkkJSqrr"
+                      aria-label="Play We Got the Funk 3000 (Rap Version, feat. Antonio Hinton)">
+                <span class="track-num" aria-hidden="true">5</span>
+                <span class="track-name">We Got the Funk 3000<span class="track-sub">Rap Version, feat. Antonio Hinton</span></span>
+                <span class="track-state" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="track" data-uri="spotify:track:6Wwn5Qfqb0xBA1LKaY7ycO"
+                      aria-label="Play We Got the Funk 3000 (Uppa Room Mix, feat. Dennis Johnson)">
+                <span class="track-num" aria-hidden="true">6</span>
+                <span class="track-name">We Got the Funk 3000<span class="track-sub">Uppa Room Mix, feat. Dennis Johnson</span></span>
+                <span class="track-state" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="track" data-uri="spotify:track:2dILrsMh9hTAUyMKXmAoQR"
+                      aria-label="Play We Got the Funk 3000 (Radio Edit)">
+                <span class="track-num" aria-hidden="true">7</span>
+                <span class="track-name">We Got the Funk 3000<span class="track-sub">Radio Edit</span></span>
+                <span class="track-state" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="track" data-uri="spotify:track:2bqyDOohcqngyXo57GQcHz"
+                      aria-label="Play We Got the Funk 3000 (Instrumental)">
+                <span class="track-num" aria-hidden="true">8</span>
+                <span class="track-name">We Got the Funk 3000<span class="track-sub">Instrumental</span></span>
+                <span class="track-state" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="track" data-uri="spotify:track:5jFl3msbR5ccCHjol5LKLI"
+                      aria-label="Play You’ll Never Know a Lover (Radio Edit)">
+                <span class="track-num" aria-hidden="true">9</span>
+                <span class="track-name">You&rsquo;ll Never Know a Lover<span class="track-sub">Radio Edit</span></span>
+                <span class="track-state" aria-hidden="true"></span>
+              </button>
+            </li>
+          </ol>
+
+          <div class="player-frame">
+            <iframe id="spotify-player"
+              title="Spotify player: Hold On To Love by Brenda Reynolds"
+              src="https://open.spotify.com/embed/album/1E9dH77CSFJzD3wiVqweab?theme=0"
+              width="100%" height="700" loading="lazy"
+              sandbox="allow-scripts allow-same-origin allow-presentation"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+          </div>
         </div>
       </div>
 

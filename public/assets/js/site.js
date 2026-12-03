@@ -156,6 +156,11 @@
     var titles = buttons.map(function (b) {
       return (b.getAttribute('aria-label') || '').replace(/^Play /, '');
     });
+    // Spotify renders one of a fixed set of card heights and reserves headroom
+    // above it; asking for PANEL_BOX yields a PANEL_CARD-tall card at every
+    // width we support, so the box is clipped back to the card.
+    var PANEL_BOX = '280';
+
     var controller = null;
     var current = -1;
     var advancing = false;
@@ -206,10 +211,12 @@
     window.onSpotifyIframeApiReady = function (IFrameAPI) {
       IFrameAPI.createController(
         frame,
-        { uri: buttons[0].getAttribute('data-uri'), width: '100%', height: '80' },
+        { uri: buttons[0].getAttribute('data-uri'), width: '100%', height: PANEL_BOX },
         function (EmbedController) {
           controller = EmbedController;
           list.hidden = false;
+          var player = document.getElementById('player');
+          if (player) { player.classList.add('is-live', 'is-split'); }
           paint(-1, '');
 
           EmbedController.addListener('playback_update', function (e) {

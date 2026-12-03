@@ -767,3 +767,58 @@ Logged-out visitors get **30-second previews** (`duration: 29713 ms`); that was
 already true. And if the owner's problem is the desktop-app handoff rather than
 a mis-click, this change may not fix it -- Spotify still decides where the audio
 plays. Self-hosting the audio is the only certain fix and needs the files.
+
+## 2026-12-03 — Player moved beside the track list
+
+The owner asked for the player on the right of the music rather than under it,
+so it stays visible while reading the list.
+
+`.player-layout` is a two-column grid above 62rem: list on the left, Spotify
+panel on the right at 22rem, the panel `position: sticky` at `top: 5.5rem` so
+it clears the header. Measured: the panel pins at 88px and stays on screen for
+the whole time the list is, releasing only when the list ends, which is how
+sticky works inside its container. Below 62rem it stacks as before.
+
+Both the split grid and the panel crop are **script-only classes**
+(`is-split`, `is-live`). Without JS the markup is still the single full-width
+700px embed.
+
+### Sizing the panel: three wrong answers before the right one
+
+Spotify draws its card from a fixed ladder -- 80 / 152 / 232 -- and reserves
+roughly 48px of slack beneath it. Measured by creating the controller at five
+heights with a fresh load each time:
+
+| asked for | card drawn | dead space |
+|-----------|-----------|------------|
+| 152 | 80 | 72 |
+| 200 | 152 | 48 |
+| 232 | 152 | 80 |
+| 280 | 232 | 48 |
+| 352 | 232 | 120 |
+
+So 352 left a 120px empty strip inside the panel, which looked like a bug.
+Shortening the **iframe** to the card height did not help: Spotify re-measures
+and drops to the next card down, which is why 232 yielded a 152 card. The fix
+is to ask for 280, let it draw its 232 card, and crop the slack with the
+**wrapper** -- the iframe still reports 280 and keeps the big card. Confirmed
+232 at 1440 / 1100 / 768 / 375 / 320, with zero visible slack.
+
+### Three-pass review of this update
+
+**Pass 1 (behaviour):** no-JS still hides the list and keeps the 700px embed,
+with no split class. With JS: play, pause, jump, keyboard Enter, auto-advance
+(fired at ~35s) and end-of-list ("Ended" plus the spoken notice) all correct.
+Live region still writes twice in nine seconds, so the earlier fix survived.
+Sticky verified by stepping the scroll and watching the panel pin at 88.
+
+**Pass 2 (layout):** clean at 1440 / 1100 / 768 / 375. No overflow, no clipped
+rows, every target over the minimum.
+
+**Pass 3 (integration):** no duplicate ids after the iframe swap, one iframe,
+six outbound links, no horizontal overflow, no console errors or popups.
+Static, accessibility, content and runtime suites all clean.
+
+One static check had to be updated rather than the site: it asserted
+`.player-frame { max-width: 44rem }`, and the cap now lives on
+`.player-layout`. The intent is unchanged and is still asserted.
