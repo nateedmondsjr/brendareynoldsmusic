@@ -19,7 +19,7 @@
   // Set explicitly to silence the build warnings. Once the custom domain is
   // live, flip workers_dev to false so the site is not also reachable at
   // brendareynoldsmusic.nateedmondsjr.workers.dev.
-  "workers_dev": true,
+  "workers_dev": false,
   "preview_urls": true,
 
   "observability": {
