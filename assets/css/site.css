@@ -1,21 +1,31 @@
 /* ==========================================================================
    Brenda Reynolds Music — site styles
    Static, dependency-free. Dark editorial theme built around the stage
-   photography (blue/violet light) with a warm gold accent.
+   photography with a warm gold accent on a brown-black ground.
    All text/background pairs below meet or exceed WCAG 2.1 AA (4.5:1).
    ========================================================================== */
 
 :root {
-  --ink:        #0d0b12;
-  --ink-2:      #15111d;
-  --ink-3:      #1d1829;
-  --cream:      #f4f1ea;
-  --muted:      #b9b3c4;   /* 9.6:1 on --ink */
-  --gold:       #d4a24c;   /* 8.4:1 on --ink */
+  /* Dark set - warm brown-black, not violet-black. Club lighting. */
+  --ink:        #120f0c;
+  --ink-2:      #1b1613;
+  --ink-3:      #26201a;
+  --cream:      #f5f1e8;
+  --muted:      #bdb3a6;   /* 9.2:1 on --ink */
+  --gold:       #d4a24c;   /* 8.3:1 on --ink */
   --gold-bright:#e8bc6e;
-  --violet:     #a394d0;   /* 7.0:1 on --ink */
-  --line:       rgba(244, 241, 234, 0.14);
-  --line-soft:  rgba(244, 241, 234, 0.07);
+  --line:       rgba(245, 241, 232, 0.14);
+  --line-soft:  rgba(245, 241, 232, 0.07);
+
+  /* Light set - the Story section only. Bright gold fails on cream (2.0:1),
+     so accents there use --gold-deep. */
+  --paper:      #f3efe6;
+  --paper-card: #fbf9f4;
+  --paper-ink:  #1a1510;   /* 15.8:1 on --paper */
+  --paper-muted:#5c5349;   /* 6.6:1 on --paper */
+  --gold-deep:  #8a6420;   /* 4.7:1 on --paper */
+  --paper-line: rgba(26, 21, 16, 0.16);
+  --paper-line-soft: rgba(26, 21, 16, 0.09);
 
   --font-display: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -163,7 +173,7 @@ cite { font-style: normal; }
   font-size: 0.875rem;
   border-color: var(--line);
   color: var(--cream);
-  background: rgba(244, 241, 234, 0.04);
+  background: rgba(245, 241, 232, 0.04);
 }
 .btn-small:hover { border-color: var(--gold); color: var(--gold-bright); background: rgba(212, 162, 76, 0.1); }
 .btn-all { border-color: rgba(212, 162, 76, 0.5); color: var(--gold-bright); }
@@ -174,7 +184,7 @@ cite { font-style: normal; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(13, 11, 18, 0.82);
+  background: rgba(18, 15, 12, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line-soft);
@@ -288,8 +298,8 @@ cite { font-style: normal; }
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(to top, var(--ink) 2%, rgba(13, 11, 18, 0.86) 34%, rgba(13, 11, 18, 0.42) 68%, rgba(13, 11, 18, 0.6) 100%),
-    linear-gradient(to right, rgba(13, 11, 18, 0.8) 0%, rgba(13, 11, 18, 0.1) 65%);
+    linear-gradient(to top, var(--ink) 1%, rgba(18, 15, 12, 0.80) 30%, rgba(18, 15, 12, 0.30) 62%, rgba(18, 15, 12, 0.45) 100%),
+    linear-gradient(to right, rgba(18, 15, 12, 0.70) 0%, rgba(18, 15, 12, 0.05) 60%);
 }
 .hero-inner { padding-block: clamp(3rem, 8vw, 6rem); max-width: 56rem; }
 
@@ -450,24 +460,41 @@ cite { font-style: normal; }
 
 /* --------------------------------------------------------- press quotes */
 
-.section-press { background: var(--ink-2); border-block: 1px solid var(--line-soft); }
-.quote-grid {
-  list-style: none;
-  margin: 0; padding: 0;
-  display: grid;
-  gap: clamp(2rem, 5vw, 4rem);
-  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
-}
-.quote-grid blockquote { margin: 0; }
-.quote-grid p {
+.contact-note {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1rem + 1.1vw, 1.75rem);
   font-style: italic;
-  line-height: 1.4;
-  color: var(--cream);
-  margin-bottom: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-bottom: 0.9rem;
 }
-.quote-grid footer { font-size: 0.875rem; color: var(--gold); letter-spacing: 0.04em; }
+
+.section-press {
+  background: var(--ink-3);
+  border-top: 1px solid var(--line-soft);
+  padding-block: clamp(2.75rem, 6vw, 4.5rem);
+}
+.quote-single {
+  margin: 0 auto;
+  max-width: 46rem;
+  text-align: center;
+}
+.quote-single p {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.05rem + 2.2vw, 2.75rem);
+  font-style: italic;
+  line-height: 1.26;
+  letter-spacing: -0.015em;
+  color: var(--cream);
+  margin-bottom: 1.2rem;
+  text-wrap: balance;
+}
+.quote-single footer {
+  font-size: 0.75rem;
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
 
 /* --------------------------------------------------------- story */
 
@@ -512,6 +539,14 @@ cite { font-style: normal; }
   letter-spacing: 0.02em;
 }
 
+.inline-figure-label { text-align: center; }
+.inline-figure-label img {
+  max-width: 24rem;
+  margin-inline: auto;
+  border: 0;
+  border-radius: 0;
+}
+
 blockquote.pull {
   margin: 2.25rem 0;
   padding: 0 0 0 clamp(1.25rem, 3vw, 2rem);
@@ -548,6 +583,49 @@ blockquote.pull footer { font-size: 0.8125rem; color: var(--gold); letter-spacin
   font-size: 1.1875rem;
   color: var(--cream);
 }
+
+/* ------------------------------------------- story: light paper section */
+/* The long read is 76% of the page's prose. It runs dark-on-light to break
+   the dark field and cut reading fatigue. Accents use --gold-deep. */
+
+.section-story {
+  background: var(--paper);
+  color: var(--paper-ink);
+  border-block: 1px solid var(--paper-line);
+}
+.section-story .eyebrow,
+.section-story .byline,
+.section-story .letter h3,
+.section-story blockquote.pull footer { color: var(--gold-deep); }
+
+.section-story > .shell > h2,
+.section-story .prose h3,
+.section-story .prose strong,
+.section-story blockquote.pull p,
+.section-story .letter strong,
+.section-story .sig { color: var(--paper-ink); }
+
+.section-story .section-intro,
+.section-story .prose p,
+.section-story .inline-figure figcaption,
+.section-story .letter p,
+.section-story .sign-off { color: var(--paper-muted); }
+
+.section-story .prose .closing {
+  color: var(--paper-ink);
+  border-top-color: var(--paper-line);
+}
+.section-story blockquote.pull { border-left-color: var(--gold-deep); }
+.section-story .inline-figure img { border-color: var(--paper-line); }
+
+.section-story .letter {
+  background: var(--paper-card);
+  border-color: var(--paper-line-soft);
+  box-shadow: 0 1px 2px rgba(26, 21, 16, 0.05), 0 10px 28px rgba(26, 21, 16, 0.06);
+}
+
+/* The pale gold focus ring is invisible on cream; keep 3:1 here. */
+.section-story :focus-visible { outline-color: var(--paper-ink); }
 
 /* --------------------------------------------------------- gallery */
 

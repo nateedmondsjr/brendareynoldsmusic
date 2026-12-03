@@ -72,10 +72,20 @@ The previous site was **MotoCMS 3**, and the hosting account is suspended, so th
 content here was recovered from the Internet Archive. These files were never
 archived and are missing:
 
-- `operator3000x3000.png` — "Operator" single cover (a styled placeholder is used)
-- Chameleon Entertainment logo
+- `operator3000x3000.png` — "Operator" single cover. Never captured at any
+  timestamp; a styled typographic placeholder stands in for it.
+- Chameleon Entertainment logo — never captured standalone, but it appears
+  inside `assets/img/cd-label-hold-on-to-love.png` (the CD face artwork) and
+  could be traced from there if a vector is needed.
 - Store badge bitmaps (deliberately replaced with real text buttons)
-- Three carousel photographs
+
+Recovered on a second pass, after an initial download failure was wrongly
+read as "never archived" — all five are status 200 in the CDX index:
+
+- `label-we-got-the-funk-1979.png` — the 1979 UK Sugar Hill 45 label
+- `g-blue-stage.jpg`, `g-social-3.jpg` — photographs, now in the gallery
+- `cd-label-hold-on-to-love.png` — CD face artwork (held, not placed)
+- one duplicate crop of the South band photograph (not used)
 
 Drop the originals into `assets/img/` if they turn up.
 
