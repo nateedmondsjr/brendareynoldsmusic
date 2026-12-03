@@ -6,3 +6,7 @@ Desktop.ini
 *.swp
 .vscode/
 .idea/
+
+# Cloudflare / wrangler
+.wrangler/
+node_modules/
