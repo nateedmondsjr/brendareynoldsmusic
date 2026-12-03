@@ -79,7 +79,7 @@
       }
 
       Object.keys(byId).forEach(function (id) {
-        if (id === activeId) { byId[id].setAttribute('aria-current', 'true'); }
+        if (id === activeId) { byId[id].setAttribute('aria-current', 'location'); }
         else { byId[id].removeAttribute('aria-current'); }
       });
     }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
@@ -136,9 +136,38 @@
       var link = document.createElement('a');
       link.href = btn.getAttribute('data-full') || '#';
       link.className = btn.className;
-      link.setAttribute('aria-label', 'View larger: ' + (btn.getAttribute('data-caption') || 'photograph'));
       while (btn.firstChild) { link.appendChild(btn.firstChild); }
       btn.replaceWith(link);
+    });
+  }
+
+  /* ------------------------------------------------------ player reset */
+  /* Playing a track swaps the Spotify embed to a now-playing view with no way
+     back to the track list. Reloading the frame restores the album view.
+     The button is hidden in the markup, so with JS off nothing dead shows. */
+
+  var player = document.getElementById('spotify-player');
+  var reset = document.getElementById('player-reset');
+  var status = document.getElementById('player-status');
+
+  if (player && reset && player.getAttribute('data-src')) {
+    reset.hidden = false;
+
+    reset.addEventListener('click', function () {
+      // Removing src before setting it forces a reload even though the URL is
+      // unchanged; assigning an identical src is not guaranteed to reload.
+      var src = player.getAttribute('data-src');
+      player.removeAttribute('src');
+      player.setAttribute('src', src);
+
+      // A live region does not re-announce identical text, so clear it first
+      // and let the next tick carry the message. Matters on a second press.
+      if (status) {
+        status.textContent = '';
+        window.setTimeout(function () {
+          status.textContent = 'Player reloaded. The full track list is back.';
+        }, 100);
+      }
     });
   }
 

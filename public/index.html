@@ -13,9 +13,11 @@
 <meta property="og:description" content="Original lead voice of Positive Force. The EP &ldquo;Hold On To Love,&rdquo; produced by Bob Baldwin, out now.">
 <meta property="og:url" content="https://www.brendareynoldsmusic.com/">
 <meta property="og:image" content="https://www.brendareynoldsmusic.com/assets/img/cover-hold-on-to-love.jpg">
+<meta property="og:image:alt" content="Cover of the EP Hold On To Love: a close portrait of Brenda Reynolds in a cropped platinum-blonde cut, gold hoop earrings and a black choker.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Cover of the EP Hold On To Love: a close portrait of Brenda Reynolds in a cropped platinum-blonde cut, gold hoop earrings and a black choker.">
 
-<meta name="theme-color" content="#0d0b12">
+<meta name="theme-color" content="#120f0c">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/cover-hold-on-to-love.jpg">
 
@@ -68,7 +70,7 @@
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 
   <!-- ============================ HERO ============================ -->
   <section class="hero" aria-labelledby="hero-heading">
@@ -151,11 +153,19 @@
       <!-- Player -->
       <div class="player">
         <h3 class="player-heading" id="player-heading">Listen to the EP</h3>
-        <iframe
-          title="Spotify player: Hold On To Love by Brenda Reynolds"
-          src="https://open.spotify.com/embed/album/1E9dH77CSFJzD3wiVqweab?theme=0"
-          width="100%" height="380" loading="lazy"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        <p class="player-note">Choose a track to play it. Scroll inside the player for the full track list.</p>
+        <div class="player-frame">
+          <iframe id="spotify-player"
+            title="Spotify player: Hold On To Love by Brenda Reynolds"
+            src="https://open.spotify.com/embed/album/1E9dH77CSFJzD3wiVqweab?theme=0"
+            data-src="https://open.spotify.com/embed/album/1E9dH77CSFJzD3wiVqweab?theme=0"
+            width="100%" height="520" loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </div>
+        <p class="player-actions">
+          <button type="button" class="btn btn-small" id="player-reset" hidden>Back to the full track list</button>
+        </p>
+        <span class="vh" role="status" id="player-status"></span>
       </div>
 
       <!-- Other releases -->
@@ -184,7 +194,7 @@
 
         <li class="release">
           <div class="release-art-fallback" role="img"
-               aria-label="Single artwork for Operator is not available; placeholder showing the title Operator.">
+               aria-label="Placeholder artwork for the single Operator.">
             <span class="fallback-title">Operator</span>
             <span class="fallback-note">Single</span>
           </div>
@@ -254,7 +264,7 @@
               finger snaps as Brenda grabs you with tasteful leads and wraparound backgrounds. This was
               the initial number that Brenda worked on with Baldwin thanks to her husband/writing
               partner <strong>Jachin James</strong> reaching out to him after a chance meeting at the
-              Keswick Theater. Jachin asked Bob to listen to &ldquo;Hold On To Love&rdquo; as it was
+              Keswick Theatre. Jachin asked Bob to listen to &ldquo;Hold On To Love&rdquo; as it was
               written. &ldquo;Initially Bob asked what Brenda&rsquo;s age was, based on her youthful, yet
               mature sultry sound and vocal range,&rdquo; Jachin shares. &ldquo;When I told him her age,
               he knew we had something special here. That&rsquo;s when the trips up and down the highway
@@ -279,6 +289,13 @@
               session that he coined her &ldquo;The Chameleon&hellip;&rdquo; and that&rsquo;s where
               Brenda and Jachin&rsquo;s Chameleon Entertainment and Productions, LLC was born.
             </p>
+
+            <figure class="inline-figure inline-figure-label">
+              <img src="assets/img/cd-label-hold-on-to-love.png"
+                   alt="The CD label for Hold On To Love: pale pink, the title in a red script above Brenda Reynolds&rsquo;s name in tall open capitals, with the Chameleon Entertainment chameleon-and-note mark beneath and copyright and distribution notices set around the rim."
+                   width="446" height="452" loading="lazy" decoding="async">
+              <figcaption>The disc label, carrying the Chameleon Entertainment mark.</figcaption>
+            </figure>
 
             <p>
               Next came the whispered pillow talk persuasion of &ldquo;You&rsquo;ll Never Know A
@@ -359,7 +376,7 @@
               Following one month promoting the record on a tour in Africa, Positive Force returned home
               and shortly after disbanded. It was a shame because beyond the single, Brenda had been
               featured as the singer and primary lyricist on highlights of the full album such as
-              &ldquo;Tell Me What You See&rdquo; (a sweet guitar bossa) and &ldquo;Today it Snowed&rdquo;
+              &ldquo;Tell Me What You See&rdquo; (a sweet guitar bossa) and &ldquo;Today It Snowed&rdquo;
               (a dreamy ballad). Joe Robinson and Nate Edmonds tried to get her to leave the band and go
               solo &ndash; a typical record executive then and now &ndash; but apprehension and loyalty
               kept her from going that route.
@@ -457,6 +474,7 @@
           <button type="button" class="gallery-item"
                   data-full="assets/img/g-porter-carroll.jpg"
                   data-caption="Brenda Reynolds with Porter Carroll Jr. of Atlantic Starr.">
+            <span class="vh">View larger: </span>
             <img src="assets/img/g-porter-carroll.jpg"
                  alt="Brenda Reynolds photographed beside Porter Carroll Jr. of Atlantic Starr."
                  width="1400" height="1050" loading="lazy" decoding="async">
@@ -467,6 +485,7 @@
           <button type="button" class="gallery-item"
                   data-full="assets/img/brenda-stage-wide.jpg"
                   data-caption="Brenda Reynolds performing under stage lights. Photography: Traci with an &ldquo;I&rdquo;.">
+            <span class="vh">View larger: </span>
             <img src="assets/img/brenda-stage-wide.jpg"
                  alt="Brenda Reynolds performing on a brightly lit stage."
                  width="1600" height="1067" loading="lazy" decoding="async">
@@ -477,6 +496,7 @@
           <button type="button" class="gallery-item"
                   data-full="assets/img/g-live-band.jpg"
                   data-caption="Brenda Reynolds with her band in performance.">
+            <span class="vh">View larger: </span>
             <img src="assets/img/g-live-band.jpg"
                  alt="Brenda Reynolds performing with her full band on stage."
                  width="1400" height="999" loading="lazy" decoding="async">
@@ -487,6 +507,7 @@
           <button type="button" class="gallery-item"
                   data-full="assets/img/g-the-south.jpg"
                   data-caption="With the band at South.">
+            <span class="vh">View larger: </span>
             <img src="assets/img/g-the-south.jpg"
                  alt="Brenda Reynolds with four fellow musicians, arms around each other, in front of a backdrop reading South."
                  width="1600" height="900" loading="lazy" decoding="async">
@@ -498,6 +519,7 @@
           <button type="button" class="gallery-item"
                   data-full="assets/img/g-studio-1.jpg"
                   data-caption="In the studio.">
+            <span class="vh">View larger: </span>
             <img src="assets/img/g-studio-1.jpg" alt="Brenda Reynolds in a recording studio."
                  width="768" height="760" loading="lazy" decoding="async">
           </button>
@@ -507,6 +529,7 @@
           <button type="button" class="gallery-item"
                   data-full="assets/img/g-studio-2.jpg"
                   data-caption="In the studio.">
+            <span class="vh">View larger: </span>
             <img src="assets/img/g-studio-2.jpg" alt="Brenda Reynolds at work during a recording session."
                  width="768" height="1024" loading="lazy" decoding="async">
           </button>
@@ -516,6 +539,7 @@
           <button type="button" class="gallery-item"
                   data-full="assets/img/g-live-1.jpg"
                   data-caption="Live in performance.">
+            <span class="vh">View larger: </span>
             <img src="assets/img/g-live-1.jpg" alt="Brenda Reynolds singing at a live show."
                  width="480" height="640" loading="lazy" decoding="async">
           </button>
@@ -525,6 +549,7 @@
           <button type="button" class="gallery-item"
                   data-full="assets/img/g-live-2.jpg"
                   data-caption="Live in performance.">
+            <span class="vh">View larger: </span>
             <img src="assets/img/g-live-2.jpg" alt="Brenda Reynolds on stage with her microphone."
                  width="600" height="800" loading="lazy" decoding="async">
           </button>
@@ -534,6 +559,7 @@
           <button type="button" class="gallery-item"
                   data-full="assets/img/g-2016.jpg"
                   data-caption="On the road, 2016.">
+            <span class="vh">View larger: </span>
             <img src="assets/img/g-2016.jpg" alt="Brenda Reynolds photographed while travelling in 2016."
                  width="900" height="1600" loading="lazy" decoding="async">
           </button>
@@ -543,6 +569,7 @@
           <button type="button" class="gallery-item"
                   data-full="assets/img/g-2017.jpg"
                   data-caption="On the road, 2017.">
+            <span class="vh">View larger: </span>
             <img src="assets/img/g-2017.jpg" alt="Brenda Reynolds photographed while travelling in 2017."
                  width="900" height="1600" loading="lazy" decoding="async">
           </button>
@@ -552,6 +579,7 @@
           <button type="button" class="gallery-item"
                   data-full="assets/img/g-jazz-cruise.jpg"
                   data-caption="At the jazz cruise.">
+            <span class="vh">View larger: </span>
             <img src="assets/img/g-jazz-cruise.jpg" alt="Brenda Reynolds standing between two musicians at a smooth jazz cruise event."
                  width="576" height="1024" loading="lazy" decoding="async">
           </button>
@@ -561,6 +589,7 @@
           <button type="button" class="gallery-item"
                   data-full="assets/img/g-stage-jumpsuit.jpg"
                   data-caption="Soundcheck.">
+            <span class="vh">View larger: </span>
             <img src="assets/img/g-stage-jumpsuit.jpg" alt="Brenda Reynolds standing centre stage in a black embellished jumpsuit, lighting rig and amplifiers behind her."
                  width="576" height="1024" loading="lazy" decoding="async">
           </button>
@@ -570,6 +599,7 @@
           <button type="button" class="gallery-item"
                   data-full="assets/img/g-social-1.jpg"
                   data-caption="With friends and collaborators.">
+            <span class="vh">View larger: </span>
             <img src="assets/img/g-social-1.jpg" alt="Brenda Reynolds with friends and collaborators."
                  width="640" height="640" loading="lazy" decoding="async">
           </button>
@@ -579,6 +609,7 @@
           <button type="button" class="gallery-item"
                   data-full="assets/img/g-social-2.jpg"
                   data-caption="With friends and collaborators.">
+            <span class="vh">View larger: </span>
             <img src="assets/img/g-social-2.jpg" alt="Brenda Reynolds alongside fellow musicians."
                  width="640" height="640" loading="lazy" decoding="async">
           </button>
@@ -588,6 +619,7 @@
           <button type="button" class="gallery-item"
                   data-full="assets/img/g-blue-stage.jpg"
                   data-caption="Live, under blue light.">
+            <span class="vh">View larger: </span>
             <img src="assets/img/g-blue-stage.jpg"
                  alt="Brenda Reynolds singing into a microphone under deep blue stage light, a guitarist playing behind her."
                  width="1024" height="912" loading="lazy" decoding="async">
@@ -598,6 +630,7 @@
           <button type="button" class="gallery-item"
                   data-full="assets/img/g-social-3.jpg"
                   data-caption="After the show.">
+            <span class="vh">View larger: </span>
             <img src="assets/img/g-social-3.jpg"
                  alt="Brenda Reynolds seated at a club table beside a friend, both smiling toward the camera."
                  width="1400" height="1050" loading="lazy" decoding="async">
@@ -643,13 +676,11 @@
 
         <div class="contact-card">
           <h3>Based in</h3>
-          <p class="contact-person">
-            <address>
-              4075 Linglestown Road<br>
-              Harrisburg, Pennsylvania 17112<br>
-              United States
-            </address>
-          </p>
+          <address>
+            4075 Linglestown Road<br>
+            Harrisburg, Pennsylvania 17112<br>
+            United States
+          </address>
         </div>
 
       </div>

@@ -297,3 +297,83 @@ Before cancelling that forwarding product, open it and record its rules. It is
 the only surviving record of which addresses the old site published and where
 they forwarded, and may list addresses beyond `info@` and `booking@` that are
 still worth recreating in Cloudflare.
+
+## 2026-12-03 — ADA review (3 passes) and presentation fixes
+
+Reviewed `public/index.html`, `site.css` and `site.js`. Neither a local server
+nor the browser extension was available in this session, so everything below
+was found by static analysis and by computing contrast arithmetically. **No
+fix here has been confirmed in a rendering engine** — the items marked
+*verify* need a look in a real browser.
+
+### Reported bugs
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| "Released & streaming now" wraps, orphaning "now" | `.section > .shell > h2 { max-width: 18ch }`, and the heading is 24 characters | `24ch` + `text-wrap: balance` |
+| Not obvious the EP track list scrolls | nothing said so | `.player-note` hint; iframe 380→520 |
+| Playing a track loses the track selection | Spotify's embed replaces the list with a now-playing view and offers no way back | "Back to the full track list" button reloads the frame from `data-src`; announced via `role="status"` |
+| "Listen to these tracks & millions more on Spotify" laid out wrong | *verify* — the embed was stretched to the full 1100px shell, far wider than Spotify builds the card for | `.player-frame { max-width: 44rem }` |
+
+The reset button is `hidden` in the markup and unhidden by JS, so it never
+appears dead with scripting off.
+
+### Found during review
+
+| # | Issue | Fix |
+|---|---|---|
+| P3 | `<address>` nested in `<p>` — invalid. The parser closed the `<p>` early, leaving an empty styled paragraph that knocked the third contact card out of line | unwrapped |
+| P4 | global `:focus-visible` set `border-radius: 2px`, squaring the round social pills on focus | dropped; outlines follow the element's own radius |
+| P5 | no `scroll-margin-top`, so anchored sections landed under the 4.5rem sticky header | `5.5rem` on `main[id], section[id]` |
+| P6 | `theme-color` `#0d0b12` did not match `--ink` `#120f0c` | aligned |
+| P7 | `.release-art-fallback` glow was violet `rgba(163,148,208,…)` on a palette the file declares warm brown-black | gold |
+| P8 | gallery forces 4:3 `object-fit: cover`; a 9:16 portrait kept only its middle sliver, i.e. the torso | `object-position: 50% 30%` |
+| P9 | a two-line lightbox caption pushed the figure past the dialog's 92vh cap, and the dialog is `overflow: visible` | reserve `6rem` instead of `4.5rem` |
+
+### Accessibility
+
+| # | Issue | Fix |
+|---|---|---|
+| A1 | 16 gallery buttons were named only by the photo description, with no sign they open a larger view. The no-`<dialog>` fallback built its label from `data-caption`, which duplicated names — "In the studio." and "Live in performance." each sit on two photographs | `<span class="vh">View larger: </span>` in each button; dropped the fallback's `aria-label` so the moved-in children name the link. All 16 names now unique |
+| A2 | `aria-current="true"` reads as a bare "current" | `"location"`, the value for a position within a page |
+| A3 | skip link targeted a non-focusable `<main>` | `tabindex="-1"` |
+| A4 | share image had no text alternative | `og:image:alt`, `twitter:image:alt` |
+| A5 | fallback art label described a missing file rather than the artwork | reworded |
+| A6 | **WCAG 1.4.11 failure.** `--line` is **1.43:1** against its ground. Fine on a card or divider, but on `.btn-ghost`, `.btn-small`, `.nav-toggle` and the social pills the border is the only thing showing a control is there, and those need 3:1. `.btn-all`'s gold border was 2.91:1 | new `--line-control` at `rgba(245,241,232,0.38)` → **3.24–3.30:1** on `--ink`/`--ink-2`/`--ink-3`; `.btn-all` 0.5→0.62 → **3.81:1**. `--line` left as-is for the decorative hairlines |
+
+Text contrast was already sound: all 20 text/background pairs in use measure
+4.66:1 or better, the worst being `--gold-deep` on `--paper`. The file's
+header claim holds for text — it was silent on non-text contrast, which failed.
+
+Checks that passed with no change: no duplicate ids, every ARIA and anchor
+reference resolves, heading levels never skip, all 25 images carry `alt`,
+reduced-motion honoured, forced-colors fallback present, focus never removed.
+
+### Orphans and corrections — resolved at the owner's instruction
+
+- **Orphan, both ends.** `cd-label-hold-on-to-love.png` had no reference and
+  `.inline-figure-label` had no element — the same orphan seen from each side:
+  a label figure styled and never placed. Placed in the bio beside the sentence
+  that names Chameleon, whose mark the label carries. Kept rather than deleted
+  because the archive recovery got only 27 of 39 images; a surviving one is not
+  thrown away. Every image asset is now referenced and every CSS class used.
+  - Note on the styling: `.inline-figure-label img { border: 0 }` zeroes the
+    border width, so the later, more specific `.section-story .inline-figure img`
+    rule restoring `border-color` has nothing to paint. The label renders
+    unframed, which is what a round disc wants.
+- "Today **it** Snowed" → "Today **It** Snowed", matching the sidebar and the
+  release card. Title case is correct for a song title.
+- "Keswick **Theater**" → "Keswick **Theatre**" — the Glenside, PA venue's own
+  spelling.
+
+Both wording changes sit in copy attributed to A. Scott Galloway and were
+flagged rather than changed silently; the owner directed the fix. They fall
+under the same rule as the earlier pass: unambiguous spelling only, no facts
+touched.
+
+### Still left alone
+
+- `og:image` is the 499×501 square cover, but `twitter:card` is
+  `summary_large_image`, which wants 1200×630 and will crop. Needs a new asset.
+- Target size: `.footer-credit a` ("Back to top") is ~22px tall, under WCAG
+  2.2's 24px. It is an inline link in a paragraph, which 2.5.8 exempts.
