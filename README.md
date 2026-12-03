@@ -5,11 +5,11 @@ No build step, no framework, no database — plain HTML, CSS and vanilla JS.
 
 ## Running it locally
 
-Open `index.html` in a browser, or serve the folder so that root-relative paths
-(`/assets/...` in `404.html`) resolve:
+Serve `public/` so that root-relative paths (`/assets/...` in `404.html`)
+resolve:
 
 ```
-python -m http.server 8000
+cd public && python -m http.server 8000
 # then open http://localhost:8000
 ```
 
@@ -29,7 +29,12 @@ git push -u origin main
 
 1. **Workers & Pages → Create → Pages → Connect to Git**, then pick this repo.
 2. Build settings: framework preset **None**, build command **empty**, output
-   directory **`/`**. There is no build step — the repo is already the site.
+   directory **`public`**. There is no build step.
+
+   The output directory matters. Cloudflare serves everything inside it and
+   has no ignore file, so anything published is fetchable at the domain.
+   `README.md` and `SESSION_LOG.md` live outside `public/` deliberately —
+   they are internal notes and must not be served.
 3. Deploy. It goes live at `<project>.pages.dev` inside a minute.
 4. **Custom domains → Set up a domain**: add `www.brendareynoldsmusic.com`,
    then add `brendareynoldsmusic.com` so the apex redirects to `www`.
@@ -66,24 +71,30 @@ real mailbox (Zoho and Fastmail are both cheap).
 
 `CNAME` and `.nojekyll` are GitHub Pages artifacts. Cloudflare ignores them;
 they are kept so the site can be served from Pages instead without changes.
-That route needs `www` as a CNAME to `<user>.github.io` and the apex as four A
+That route needs the Pages source set to `main` / `/docs` (rename `public/` to
+`docs/` first, as Pages cannot serve an arbitrary folder), `www` as a CNAME to
+`<user>.github.io`, and the apex as four A
 records to `185.199.108.153` through `185.199.111.153`.
 
 ## Layout
 
 ```
-index.html            the whole site (anchored sections)
-404.html              not-found page
-assets/css/site.css   all styles; palette lives in :root
-assets/js/site.js     mobile nav, scrollspy, gallery lightbox
-assets/img/           photography, cover art, favicon
-CNAME .nojekyll       GitHub Pages artifacts; inert on Cloudflare
-robots.txt sitemap.xml
+public/                  everything that is served — and nothing else is
+  index.html             the whole site (anchored sections)
+  404.html               not-found page
+  assets/css/site.css    all styles; palette lives in :root
+  assets/js/site.js      mobile nav, scrollspy, gallery lightbox
+  assets/img/            photography, cover art, favicon
+  CNAME .nojekyll        GitHub Pages artifacts; inert on Cloudflare
+  robots.txt sitemap.xml
+
+README.md                this file          }  tracked in git,
+SESSION_LOG.md           decisions and notes }  never published
 ```
 
 ## Editing content
 
-Everything readable is in `index.html` — there is no CMS and nothing is
+Everything readable is in `public/index.html` — there is no CMS and nothing is
 generated. Change the text, commit, push; Cloudflare redeploys in under a minute.
 
 To restyle, edit the custom properties at the top of `site.css`. Any new
