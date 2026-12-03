@@ -13,41 +13,62 @@ cd public && python -m http.server 8000
 # then open http://localhost:8000
 ```
 
+## Social share card
+
+`public/assets/img/og-card.jpg` is the 1200x630 image `og:image` points at,
+the size `twitter:card: summary_large_image` expects. It is composed, not
+hand-drawn: `tools/build-og-card.ps1` lays the real EP cover beside brand type
+in the site's own palette. Rerun it after changing the cover or the card copy.
+`tools/` sits outside `public/` and is never served.
+
+```
+pwsh -NoProfile -File tools/build-og-card.ps1
+```
+
 ## Deploying
 
-GitHub holds the source. **Cloudflare Pages** serves the live domain and
-redeploys automatically on every push to `main`. Both are free.
+The site is live at **https://www.brendareynoldsmusic.com** (the apex serves
+too). GitHub holds the source at `github.com/nateedmondsjr/brendareynoldsmusic`;
+**Cloudflare Workers static assets** serves the domain. Both are free beyond
+domain renewal.
 
-### 1. GitHub
+**To deploy: push to `main`.** Cloudflare rebuilds in about 30 seconds. There
+is no build step and no manual deploy command.
 
 ```
-git remote add origin https://github.com/<user>/brendareynoldsmusic.git
-git push -u origin main
+git push origin main
 ```
 
-### 2. Cloudflare Pages
+### How it is wired
 
-1. **Workers & Pages → Create → Pages → Connect to Git**, then pick this repo.
-2. Build settings: framework preset **None**, build command **empty**, output
-   directory **`public`**. There is no build step.
+This is Workers static assets, **not** classic Cloudflare Pages — the two look
+similar in the dashboard and take different settings. Everything that matters
+is pinned in `wrangler.jsonc` at the repo root, which is committed on purpose:
+the build was regenerating it on every deploy, which left `not_found_handling`
+unset and served a bare Cloudflare 404 instead of the styled page.
 
-   The output directory matters. Cloudflare serves everything inside it and
-   has no ignore file, so anything published is fetchable at the domain.
-   `README.md` and `SESSION_LOG.md` live outside `public/` deliberately —
-   they are internal notes and must not be served.
-3. Deploy. It goes live at `<project>.pages.dev` inside a minute.
-4. **Custom domains → Set up a domain**: add `www.brendareynoldsmusic.com`,
-   then add `brendareynoldsmusic.com` so the apex redirects to `www`.
+| Setting | Value | Why |
+|---|---|---|
+| `assets.directory` | `public` | the only directory served |
+| `not_found_handling` | `404-page` | serves `public/404.html` on a miss |
+| `html_handling` | `auto-trailing-slash` | keeps URLs clean |
+| `workers_dev` | `false` | the site is not also reachable at `*.workers.dev` |
 
-TLS is issued and renewed automatically.
+The served directory matters. Cloudflare has no ignore file and serves
+everything inside it, so `README.md`, `SESSION_LOG.md` and `wrangler.jsonc`
+live outside `public/` deliberately — they are internal notes and must not be
+served. All three are verified 404 on both hostnames.
 
-### 3. DNS
+Custom domains and TLS are already set up: `www` and the apex both resolve,
+and certificates renew automatically.
+
+### DNS
 
 Point the domain's nameservers at Cloudflare from the registrar. Cloudflare
 then writes the records itself when the custom domains are added above —
 nothing needs entering by hand.
 
-### 4. Email — do not skip this
+### Email — do not skip this
 
 The old hosting account served web **and** mail, and it is suspended, so
 `info@` and `booking@` bounce today. Every address in the contact section is

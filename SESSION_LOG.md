@@ -377,3 +377,51 @@ touched.
   `summary_large_image`, which wants 1200×630 and will crop. Needs a new asset.
 - Target size: `.footer-credit a` ("Back to top") is ~22px tall, under WCAG
   2.2's 24px. It is an inline link in a paragraph, which 2.5.8 exempts.
+
+## 2026-12-03 — Social card and README correction
+
+Closes the two items the review left open.
+
+### `og:image` was the wrong shape
+
+`twitter:card` is `summary_large_image`, which wants 1200×630, but `og:image`
+pointed at the 499×501 square cover — so every share cropped it. Added
+`public/assets/img/og-card.jpg` at 1200×630, plus `og:image:type`, `:width`
+and `:height`, and alt text that describes the card rather than the old cover.
+
+**Composed, not generated.** This represents a real artist and a real release,
+so nothing was invented: the card lays the actual EP cover beside type set in
+the site's own palette (`--ink`, `--cream`, `--gold`, `--gold-bright`,
+`--muted`) and in Georgia and Segoe UI — the installed fallbacks already named
+in `--font-display` and `--font-body`, so the card matches the page.
+
+`tools/build-og-card.ps1` is committed so the card stays reproducible instead
+of being an unexplainable binary. It prints measured text widths and flags
+overflow rather than relying on the author's eye. `tools/` is outside
+`public/` and is not served.
+
+Two defects were caught by looking at the render rather than trusting the
+code: GDI+ measures a lone space as ~0 wide under `GenericTypographic`, so
+"SMOOTH JAZZ" came out "SMOOTHJAZZ" when drawn glyph-by-glyph for letter
+tracking — spaces are now measured in context; and the name at 42pt left 12px
+of right margin, so it dropped to 38pt.
+
+`apple-touch-icon` still points at the square cover, which is correct — an
+icon wants square.
+
+### README described the wrong host
+
+It documented **Cloudflare Pages**, with a dashboard walkthrough for creating
+a Pages project. The site has run on **Cloudflare Workers static assets**
+since deployment (`SESSION_LOG.md` above, and `wrangler.jsonc`). The two look
+alike in the dashboard and take different settings, so the page was actively
+misleading.
+
+Rewritten: deploy is "push to `main`", the live URLs are stated, and the
+`wrangler.jsonc` settings are tabulated with the reason each is pinned —
+particularly `not_found_handling`, whose absence previously served a bare
+Cloudflare 404 instead of the styled page. The stale step numbering (1–4,
+where steps 1 and 2 no longer existed) is gone.
+
+The "Falling back to GitHub Pages" section is unchanged and still correct:
+`CNAME` and `.nojekyll` are inert on Cloudflare and kept deliberately.
