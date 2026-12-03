@@ -689,3 +689,10 @@ line ("U.K. CLUB SINGLE" / "· FOUR MIXES"). Each separator is now bound to the
 word before it with a non-breaking space, so a line can only break after it.
 Checked at 1440 / 1100 / 768 / 480 / 375 / 320: no meta overflows, which is the
 failure mode the `h1` had.
+
+### Deployed and verified
+
+`978cae8` and `958c8ba` are live. The edge served the previous build for five
+polls before revalidating. Re-run against the live URL afterwards: static
+structure, pass 1, pass 2, pass 3, runtime and the layout suite all clean, no
+console errors.
