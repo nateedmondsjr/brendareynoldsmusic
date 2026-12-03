@@ -13,31 +13,61 @@ python -m http.server 8000
 # then open http://localhost:8000
 ```
 
-## Deploying to GitHub Pages
+## Deploying
 
-1. Create an empty repo on GitHub (e.g. `brendareynoldsmusic`).
-2. `git remote add origin https://github.com/<user>/brendareynoldsmusic.git`
-3. `git push -u origin main`
-4. Repo **Settings → Pages → Build and deployment**: source = *Deploy from a branch*,
-   branch = `main`, folder = `/ (root)`.
-5. Under **Custom domain**, enter `www.brendareynoldsmusic.com`, then tick
-   **Enforce HTTPS** once the certificate is issued.
+GitHub holds the source. **Cloudflare Pages** serves the live domain and
+redeploys automatically on every push to `main`. Both are free.
 
-`CNAME` already holds the custom domain. `.nojekyll` stops Jekyll from
-processing the folder.
+### 1. GitHub
 
-### DNS records at the registrar
+```
+git remote add origin https://github.com/<user>/brendareynoldsmusic.git
+git push -u origin main
+```
 
-| Type  | Name  | Value                   |
-|-------|-------|-------------------------|
-| CNAME | `www` | `<user>.github.io`      |
-| A     | `@`   | `185.199.108.153`       |
-| A     | `@`   | `185.199.109.153`       |
-| A     | `@`   | `185.199.110.153`       |
-| A     | `@`   | `185.199.111.153`       |
+### 2. Cloudflare Pages
 
-The four A records make the apex redirect to `www`. Hosting is free; GitHub
-issues and renews the TLS certificate automatically.
+1. **Workers & Pages → Create → Pages → Connect to Git**, then pick this repo.
+2. Build settings: framework preset **None**, build command **empty**, output
+   directory **`/`**. There is no build step — the repo is already the site.
+3. Deploy. It goes live at `<project>.pages.dev` inside a minute.
+4. **Custom domains → Set up a domain**: add `www.brendareynoldsmusic.com`,
+   then add `brendareynoldsmusic.com` so the apex redirects to `www`.
+
+TLS is issued and renewed automatically.
+
+### 3. DNS
+
+Point the domain's nameservers at Cloudflare from the registrar. Cloudflare
+then writes the records itself when the custom domains are added above —
+nothing needs entering by hand.
+
+### 4. Email — do not skip this
+
+The old hosting account served web **and** mail, and it is suspended, so
+`info@` and `booking@` bounce today. Every address in the contact section is
+dead until this is done, which makes the section decorative.
+
+**Cloudflare → Email → Email Routing**, then forward:
+
+| Address                           | Forwards to  |
+|-----------------------------------|--------------|
+| `info@brendareynoldsmusic.com`    | a real inbox |
+| `booking@brendareynoldsmusic.com` | a real inbox |
+
+Cloudflare adds the MX and SPF records itself. It is free, and the destination
+address has to confirm by email before anything routes.
+
+Routing is forward-only — it does not let anyone *send* as those addresses. To
+reply as `booking@`, add it as a "Send mail as" alias in Gmail, or pay for a
+real mailbox (Zoho and Fastmail are both cheap).
+
+### Falling back to GitHub Pages
+
+`CNAME` and `.nojekyll` are GitHub Pages artifacts. Cloudflare ignores them;
+they are kept so the site can be served from Pages instead without changes.
+That route needs `www` as a CNAME to `<user>.github.io` and the apex as four A
+records to `185.199.108.153` through `185.199.111.153`.
 
 ## Layout
 
@@ -47,14 +77,14 @@ index.html            the whole site (anchored sections)
 assets/css/site.css   all styles; palette lives in :root
 assets/js/site.js     mobile nav, scrollspy, gallery lightbox
 assets/img/           photography, cover art, favicon
-CNAME .nojekyll       GitHub Pages config
+CNAME .nojekyll       GitHub Pages artifacts; inert on Cloudflare
 robots.txt sitemap.xml
 ```
 
 ## Editing content
 
 Everything readable is in `index.html` — there is no CMS and nothing is
-generated. Change the text, commit, push; Pages redeploys in under a minute.
+generated. Change the text, commit, push; Cloudflare redeploys in under a minute.
 
 To restyle, edit the custom properties at the top of `site.css`. Any new
 colour pair must stay at or above 4.5:1 contrast.
