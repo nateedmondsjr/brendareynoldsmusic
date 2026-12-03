@@ -495,3 +495,66 @@ the cap is justified on layout grounds, not as a confirmed fix for that string.
 
 `tools/` note: the Playwright install lives outside the repo on purpose, so
 `node_modules`, `package.json` and a lockfile never enter it.
+
+## 2026-12-03 — Three-pass bug review
+
+Browser-driven throughout (Playwright). Passes: runtime JS behaviour;
+resources and payload; outbound links and error pages.
+
+### Fixed
+
+| # | Issue | Severity |
+|---|---|---|
+| 1 | `404.html` `<main>` had no `tabindex="-1"`. It carries the same skip link as the home page, which was fixed earlier — the 404 page was missed. | real, low |
+| 2 | Lightbox close ran `dialogImg.src = ''`. Setting an empty `src` historically resolves against the document URL and re-requests the page as an image. Modern Chromium does not (measured: zero stray requests), so this is defensive, not a live defect. Now `removeAttribute('src')`. | nit |
+| 3 | JSON-LD carried no `image`, so rich results had nothing to show. Points at the new share card. | real, low |
+
+### Important — needs the owner's decision
+
+**1. Two outbound links are dead.** Confirmed in a real browser, not by
+status code alone.
+
+| Link | State | Used |
+|---|---|---|
+| `brendareynolds.hearnow.com` | **404** — "HearNow - 404 Mroww?" | **3x**: the "All platforms" button, the *We Got The Funk 3000* card, the social list |
+| `instagram.com/brendareyn/` | **"Profile isn't available"** | 2x: social list and JSON-LD `sameAs` |
+| `facebook.com/WeGotTheFunk3000/` | fine — 200, "Brenda Reynolds Music", 219 followers | — |
+
+Facebook returns 400 to `curl` but 200 to a browser; it is bot-blocking, not
+broken. Worth remembering before trusting a status code on a social host.
+
+Not changed, and deliberately not guessed. A replacement HearNow URL could not
+be found, and inventing an Instagram handle risks linking to a stranger's
+account — worse than a dead link. **The owner needs to supply both, or say to
+remove them.** A primary "All platforms" call to action that 404s is the most
+damaging defect on the site.
+
+**2. The page ships 3.46 MB, all of it images.** Gallery thumbnails are served
+at up to **6.1x** their displayed size — a 1600px file rendered at 261px.
+
+| | |
+|---|---|
+| total | 3.46 MB over 28 requests |
+| images | 3.46 MB over 24 files |
+| heaviest | `label-we-got-the-funk-1979.png` at **573 KB** |
+
+Every `data-full` is byte-identical to its thumbnail `src`, so each visitor
+downloads full-resolution art for all 16 gallery images whether or not they
+open one.
+
+Recommended: generate ~600px derivatives, use `srcset`/`sizes` for the grid,
+and keep the full file for the lightbox to fetch on click. Roughly 2 MB saved.
+
+The 573 KB PNG must become **WebP, not JPEG** — it has genuine transparency
+(32bpp ARGB, 1629 sampled pixels below full alpha; the record label is a disc
+with transparent corners), so a JPEG would fill those corners with a solid
+colour against the card.
+
+### Verified clean, no change needed
+
+Lightbox open / close / reopen, focus entering the dialog and returning to the
+opening button, Escape. Mobile nav open, close on link choice, Escape, and
+reset when the viewport leaves the breakpoint. Anchored sections clear the
+sticky header (112px at 375px wide). Live 404 returns a real 404 and renders
+styled with Fraunces. Every other outbound link resolves 200. No JS errors in
+any pass.

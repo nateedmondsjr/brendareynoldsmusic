@@ -127,7 +127,7 @@
     });
 
     dialog.addEventListener('close', function () {
-      dialogImg.src = '';
+      dialogImg.removeAttribute('src');
       if (opener) { opener.focus(); opener = null; }
     });
   } else if (grid) {
