@@ -166,3 +166,75 @@ Galloway bio. Jachin James is Brenda's husband (per the bio) and CEO of
 Chameleon Entertainment, which is also the management contact and the source
 of one of the two press quotes. Galloway, an independent music journalist, is
 the credible voice and should keep the lead.
+
+## 2026-12-03 — Published
+
+Live at **https://www.brendareynoldsmusic.com** (apex also serves).
+
+### Stack
+
+| Layer | Choice |
+|---|---|
+| Source | `github.com/nateedmondsjr/brendareynoldsmusic` (public) |
+| Host | Cloudflare Workers static assets — not classic Pages |
+| DNS | Cloudflare (`jobs` / `nucum.ns.cloudflare.com`) |
+| Registrar | GoDaddy — registration only, nameservers delegated away |
+| Mail | Cloudflare Email Routing, forward-only |
+| Cost | Nothing beyond domain renewal |
+
+Pushes to `main` redeploy automatically in about 30 seconds.
+
+### Decisions made during deployment
+
+**`public/` split.** Cloudflare has no ignore file and serves everything in the
+output directory, so `README.md` and `SESSION_LOG.md` would have been fetchable
+at the live domain. The site moved into `public/`; notes stay at the repo root.
+Verified against the live domain: both return 404.
+
+**`wrangler.jsonc` committed.** The build was regenerating it every deploy,
+which left `not_found_handling` unset and served a bare Cloudflare 404 instead
+of the styled page. Pinned, along with `html_handling`, `workers_dev` (false,
+once the custom domain was live) and `preview_urls`.
+
+**Commit authorship rewritten** to the owner's GitHub noreply address before
+the first push, so a personal address never entered a public history. Backup
+refs dropped and the reflog expired; zero occurrences remain.
+
+**A personal phone number was redacted** from this log before publishing — it
+had survived in a note explaining why it was removed from the site.
+
+Note for future entries: this file is public. No personal addresses, phone
+numbers or inbox names belong in it.
+
+**Nine stale DNS records deleted** on import, all pointing at the suspended
+cPanel host `72.167.204.24`: apex and `www`, plus `mail`, `cpanel`, `whm`,
+`webdisk`, `webdisk.admin`, `admin` and `www.admin`. The last six were cPanel
+artifacts that also advertised admin endpoints.
+
+**`www` kept as the canonical hostname.** Canonical tag, og:url, sitemap and
+the `CNAME` file all point there, and the old site ran on `www` for years, so
+existing inbound links are preserved. The apex is attached as a second custom
+domain and serves the same content. A 301 apex → www redirect rule is still
+worth adding but is not required; the canonical tag already resolves it.
+
+### Open
+
+1. **Email verification pending.** The forwarding destination must click
+   Cloudflare's confirmation link. Until then `info@` and `booking@` route
+   nowhere. MX and DKIM records are live; SPF was still syncing.
+2. **Routing rules not yet created** — blocked on the verification above.
+3. **The 1970s photograph is unidentified.** The owner could not confirm who is
+   pictured, so the alt text and caption now describe only what is visible.
+   Restore the attribution if Brenda or Jachin confirms it.
+4. **The Sylvia Robinson / Atlantic Records line stays as written** — owner's
+   decision, 2026-12-03. It is Brenda's own statement. Note that the 1979 Sugar
+   Hill label now published further up the same page contradicts it.
+5. **Operator cover art still missing** — never archived. See below.
+
+### Before cancelling the GoDaddy hosting
+
+The suspended cPanel account may still hold the originals that the Wayback
+Machine never captured: `operator3000x3000.png`, the Chameleon Entertainment
+logo, unwatermarked photography, and any mail left in the old mailboxes.
+Request a full cPanel backup **before** cancelling. Cancel the *hosting* only —
+never the domain registration, which now carries the Cloudflare delegation.
