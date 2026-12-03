@@ -183,7 +183,6 @@ main[id], section[id] { scroll-margin-top: 5.5rem; }
   background: rgba(245, 241, 232, 0.04);
 }
 .btn-small:hover { border-color: var(--gold); color: var(--gold-bright); background: rgba(212, 162, 76, 0.1); }
-.btn-all { border-color: rgba(212, 162, 76, 0.62); color: var(--gold-bright); }
 
 /* --------------------------------------------------------- header / nav */
 

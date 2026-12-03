@@ -576,3 +576,29 @@ JSON-LD `sameAs`). No replacement URLs guessed. Separately, the page ships
 ~600px derivatives with `srcset` would save roughly 2 MB, and
 `label-we-got-the-funk-1979.png` must go to WebP rather than JPEG because it
 has genuine alpha.
+
+## 2026-12-03 — Removed the dead links
+
+Owner confirmed neither destination exists, so both were removed rather than
+repointed. Five link occurrences plus one orphaned rule:
+
+- JSON-LD `sameAs` lost the Instagram entry (still parses; Spotify, Apple and
+  Facebook remain).
+- The "All platforms" button left the Hold On To Love row, which now shows
+  Spotify, Apple Music and Amazon Music.
+- "We Got The Funk 3000" lost its whole `<p class="release-links">` rather than
+  keeping an empty row. A release card with no links already existed
+  (Positive Force), and all three cards still measure 713px.
+- The social list lost Instagram and HearNow, leaving Facebook and Spotify.
+- `.btn-all` was used once, on the removed button, so the rule went with it.
+
+Also fixed a desktop-only orphan found while looking at the result: the booking
+address broke as "…musicmusic.co" / "m" in the three-column contact grid. A
+`<wbr>` after the `@` in both addresses moves the break to "booking@" /
+"brendareynoldsmusic.com". `<wbr>` adds nothing to the text content, so the
+accessible name and copy-paste are unchanged.
+
+Verified: 29 static checks, 12 runtime checks, all 24 images decode, no empty
+block elements, no console errors. Two earlier FAILs were harness artifacts,
+not site defects -- lazy images report `naturalWidth` 0 until scrolled into
+view over `file://`.
