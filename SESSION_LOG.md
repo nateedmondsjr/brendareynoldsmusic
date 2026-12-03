@@ -245,6 +245,31 @@ Consequences, accepted:
   not available.
 - Any mail left in the old mailboxes is gone.
 
-The hosting plan can be cancelled. **Cancel the hosting only — never the domain
-registration**, which carries the Cloudflare nameserver delegation and is paid
-through 2028-10-31.
+There turned out to be **no hosting plan left on the GoDaddy account** — Web
+Hosting is empty and GoDaddy is upselling a WordPress trial, so the cPanel
+account had already been cancelled or purged. Nothing to cancel. The suspended
+page still answering on 72.167.204.24 is the shared server, not an account.
+
+The GoDaddy account now holds **only the domain registration** (Full
+Protection, paid through 2028-10-31). It carries the Cloudflare nameserver
+delegation and must not be cancelled.
+
+
+### Verified live — 2026-12-03
+
+| Check | Result |
+|---|---|
+| `https://brendareynoldsmusic.com/` | 200 |
+| `https://www.brendareynoldsmusic.com/` | 200 |
+| TLS | valid on both; cert covers apex + wildcard |
+| Missing page | styled 404, not a Cloudflare error |
+| `/SESSION_LOG.md`, `/README.md`, `/wrangler.jsonc` | 404 on both hostnames |
+| `brendareynoldsmusic.nateedmondsjr.workers.dev` | 404 — `workers_dev` disabled |
+| MX | route1/2/3.mx.cloudflare.net, all live |
+| DKIM | `cf2024-1._domainkey` published |
+| SPF | `v=spf1 include:_spf.mx.cloudflare.net ~all` published |
+
+Mail DNS is complete. The only outstanding step is in the Cloudflare UI: the
+forwarding destination must confirm Cloudflare's verification email, then two
+routing rules (`info`, `booking`) plus the catch-all need creating. Until then
+the contact section renders correctly but mail does not route.
