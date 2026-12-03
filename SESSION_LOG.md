@@ -822,3 +822,40 @@ Static, accessibility, content and runtime suites all clean.
 One static check had to be updated rather than the site: it asserted
 `.player-frame { max-width: 44rem }`, and the cap now lives on
 `.player-layout`. The intent is unchanged and is still asserted.
+
+### Deploy state at session close
+
+`67dc049` is on `origin/main` and the working tree is clean, but Cloudflare had
+**not built it** when the session ended. Checked with cache-revalidation headers
+against the page, the CSS and the JS:
+
+| asset | marker looked for | found |
+|-------|------------------|-------|
+| index.html | `player-layout` | no |
+| site.css | `is-split`, `is-live` | no |
+| site.js | `PANEL_BOX` | no |
+
+The live build is `033a4ee` -- it has the track list (9 `class="track"` rows,
+`loadUri`, `onSpotifyIframeApiReady`) but not the split layout. Every response
+came back `CF-Cache-Status: HIT`, CSS on `ETag "8e5fe401d4312799fb21be049d47daf8"`.
+
+Earlier pushes today went live in 1-5 minutes, so a 20-plus minute wait is not
+normal. There is **no `.github/workflows`** in the repo, so the deploy runs
+through Cloudflare's dashboard-configured **Workers Builds** git integration,
+which cannot be inspected from here; `gh` is not installed on this machine
+either. Next step is the owner's Cloudflare dashboard: Workers & Pages ->
+brendareynoldsmusic -> Deployments, to see whether the build is queued or failed.
+
+Nothing is wrong with the code. The three-pass review above passed against the
+local files, and the same files are what is committed.
+
+### Still open
+
+- **Which Spotify interruption is it?** Awaiting the owner's answer: does a
+  **desktop application** appear (a handoff, which the sandbox does not fix) or
+  a **browser tab** (a mis-click on the 24x22px logo link, which it does)?
+- **Self-hosted audio** remains the only certain fix for the handoff and the
+  only way past the 30-second preview ceiling. Blocked on audio files.
+- **Images**: 3.55 MB, srcset unstarted, `label-we-got-the-funk-1979.png` needs
+  WebP not JPEG, `data-full` duplicates the thumbnail on all 16 gallery items,
+  `apple-touch-icon` points at the 499px cover.
