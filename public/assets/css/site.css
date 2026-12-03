@@ -418,8 +418,6 @@ main[id], section[id] { scroll-margin-top: 5.5rem; }
   width: 100%;
   background: var(--ink-2);
 }
-.player-actions { margin: 1rem 0 0; }
-.player-actions [hidden] { display: none; }
 
 .release-grid {
   list-style: none;

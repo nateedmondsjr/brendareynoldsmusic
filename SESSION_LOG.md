@@ -425,3 +425,73 @@ where steps 1 and 2 no longer existed) is gone.
 
 The "Falling back to GitHub Pages" section is unchanged and still correct:
 `CNAME` and `.nojekyll` are inert on Cloudflare and kept deliberately.
+
+## 2026-12-03 — Player sizing, back-to-top, and the first browser-verified pass
+
+Playwright installed at `C:\dev\.claude-tools` (deliberately outside this repo,
+which advertises no build step and no dependencies). Everything below is
+**measured in a real browser**, not inferred — the first pass in this project
+that can say that.
+
+### The reset button was the wrong fix, and broken
+
+Removed. The owner was right on both counts.
+
+It did not work: `removeAttribute('src')` blanks the iframe, and re-setting the
+identical URL does not reliably trigger a fresh navigation, so clicking it gave
+an empty frame. Worse, it should never have existed — it treated a symptom.
+
+Measured the embed directly: its header is a fixed **208px** and each track row
+is **51px**, *identical at 704px and 343px wide*. The album has **9 tracks**, so
+the last row's bottom sits at 208 + 9x51 = **667px**.
+
+| iframe height | tracks fully visible |
+|---|---|
+| 520 (previous) | **6 of 9** |
+| 700 (now) | **9 of 9** |
+
+Clicking a track and re-counting rows: **12 before, 12 after**. The list
+survives playback. An earlier probe reported "list replaced" — that was a bad
+filter (`/^\d/`), which stops matching the playing row once its track number is
+swapped for a playing indicator. There is no drill-in, so there is nothing to
+return from and no control is needed.
+
+The original complaint was never about losing the list. It was the list being
+cut off two-thirds of the way down.
+
+### Back to top did nothing
+
+`id="top"` sat on `.site-header`, which is `position: sticky`. A pinned sticky
+element is already at the viewport top, so the browser had nowhere to scroll.
+
+Removed the id. With no element holding it, the HTML spec routes `#top` to the
+top of the document. Verified: scrolled to 11434px, clicked, landed at 0. The
+wordmark uses the same target and now works too.
+
+### Copyright year
+
+Already dynamic; now proven rather than assumed. Overrode the page clock to
+**2031** and **2027** and confirmed the rendered year followed both. The
+hardcoded `2026` is only the no-JS fallback.
+
+### Embed width
+
+Kept at 44rem. Full shell width (1104px) strands each track's duration far
+from its title and reads worse. Stated plainly: the specific
+"Listen to these tracks & millions more on Spotify" misalignment reported
+earlier **could not be reproduced** in a logged-out browser at either width, so
+the cap is justified on layout grounds, not as a confirmed fix for that string.
+
+### Now verified in a browser for the first time
+
+| Check | Result |
+|---|---|
+| "Released & streaming now" | **1 line**, 824px @ 52px |
+| Spotify embed | 704x700, all 9 tracks, no inner scrolling at 1440 **and** 375 |
+| CD-label figure | renders, 384px shown from a 446px source |
+| Back to top / wordmark | 11434 -> 0 |
+| Copyright year | follows a faked 2031 and 2027 clock |
+| Console errors | none |
+
+`tools/` note: the Playwright install lives outside the repo on purpose, so
+`node_modules`, `package.json` and a lockfile never enter it.
