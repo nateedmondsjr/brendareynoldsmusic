@@ -602,3 +602,82 @@ Verified: 29 static checks, 12 runtime checks, all 24 images decode, no empty
 block elements, no console errors. Two earlier FAILs were harness artifacts,
 not site defects -- lazy images report `naturalWidth` 0 until scrolled into
 view over `file://`.
+
+## 2026-12-03 — Earning its place, then a three-pass review
+
+### Removed
+
+- **Management and Booking were the same person at the same company.** Jachin
+  James / Chameleon Entertainment appeared twice, differing only by inbox. Now
+  one "Management & booking" card carrying both addresses, each labelled with
+  what it is for.
+- **The Spotify entry under "Follow Brenda."** It pointed at an album, not a
+  profile, and was the third copy of that URL on the page. The standalone
+  `.social` block went with it; Facebook now sits in the contact grid as a
+  "Follow" card, which keeps the grid at three.
+- **The unattributed quote in the Management card** ("Music that is melodically
+  warm and natural, that connects with the emotions of the listener and takes
+  them on a musical journey."). It is a mission statement, not contact
+  information. Kept here in case it should move into the foreword.
+- **`.contact-note` and `.social-list` CSS**, orphaned by the above, including
+  the stale `.social-list a` entry in the forced-colours block.
+- **The Operator placeholder tile's `role="img"` label.** It announced
+  "Placeholder artwork for the single Operator" directly above an `h4` reading
+  "Operator" and a meta reading "Single" -- the same words twice. Now
+  `aria-hidden`.
+- **Album URLs from JSON-LD `sameAs`.** `sameAs` means identity; an album page
+  does not identify an artist. Facebook stays there, and both releases are now
+  proper `MusicAlbum` entries with `albumReleaseType`, `byArtist` and their own
+  `sameAs` links.
+
+### Pass 1 -- semantics, ARIA, contrast
+
+Composited every text node's real background through its ancestors and scored
+it: no 1.4.3 failure. One `h1`, one `main`, every section named, every
+interactive element named, no two links sharing a name but differing in target.
+Gallery button names read from the real accessibility tree, not the markup --
+16 unique. Heading outline has no skips.
+
+The focus-indicator check reported the Spotify embed as having no ring. False:
+tabbing with real keystrokes moves focus into the embedded document, which
+draws its own. Programmatic `.focus()` never matches `:focus-visible` on a
+cross-origin iframe. The check now excludes it and says why.
+
+### Pass 2 -- presentation at 1440 / 1100 / 768 / 375
+
+**The `h1` was clipped on every phone width.** `Brenda&nbsp;Reynolds` was one
+unbreakable token, so it overflowed the hero's `overflow: hidden` instead of
+wrapping: 30px lost at 375px, 67px at 320px. The non-breaking space is gone;
+the name now stacks on two lines up to 414px and sits on one from 480px. It had
+`text-wrap: balance` all along, which the `&nbsp;` had made useless.
+
+Orphans: `.release-meta` left "mixes" alone at 1100px and 375px,
+`.player-note` left "it." alone at 375px. Both balanced, along with
+`.feature-meta` and `.section-intro`.
+
+WCAG 2.5.8: the contact links and "Back to top" were 16-19px tall. Padding on
+an inline link grows the hit area without changing the line box, so all four
+widths now pass with no layout shift.
+
+### Pass 3 -- content, metadata, dead weight
+
+Meta description was 194 characters and would have been truncated in a search
+result; rewritten at 155. Every outbound URL is now linked exactly once -- no
+destination repeats. No sentence repeats verbatim. 404 keeps the skip link,
+focus target, noindex and shared stylesheet.
+
+### Known, not changed
+
+- `data-full` equals the thumbnail `src` on all 16 gallery items, so the
+  lightbox refetches the same file. Either populate it with real full-size
+  derivatives or drop the attribute and read the thumbnail's own `src`.
+- 3.55 MB of images. ~600px derivatives with `srcset` would save roughly 2 MB;
+  `label-we-got-the-funk-1979.png` (573 KB) needs WebP, not JPEG, because it
+  has genuine alpha.
+- `apple-touch-icon` points at the 499px album cover rather than a 180x180
+  asset.
+- The photography credit appears four times: hero overlay, footer, and two
+  figcaptions. Left alone -- credits are not mine to thin out.
+- Six gallery captions are duplicates in pairs ("In the studio.", "Live in
+  performance.", "With friends and collaborators."). Accessible names stay
+  unique because the alt text differs.

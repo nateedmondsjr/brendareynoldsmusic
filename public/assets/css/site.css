@@ -149,7 +149,7 @@ main[id], section[id] { scroll-margin-top: 5.5rem; }
   text-wrap: balance;
   margin-bottom: 1rem;
 }
-.section-intro { color: var(--muted); max-width: 55ch; margin-bottom: 2.5rem; }
+.section-intro { color: var(--muted); max-width: 55ch; margin-bottom: 2.5rem; text-wrap: balance; }
 
 /* --------------------------------------------------------- buttons */
 
@@ -382,6 +382,7 @@ main[id], section[id] { scroll-margin-top: 5.5rem; }
 }
 .feature-title { font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem); margin-bottom: 0.35rem; }
 .feature-meta {
+  text-wrap: balance;
   font-size: 0.8125rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -404,6 +405,7 @@ main[id], section[id] { scroll-margin-top: 5.5rem; }
 .player { margin-top: clamp(3rem, 6vw, 4.5rem); }
 .player-heading { font-size: 1.25rem; margin-bottom: 0.4rem; }
 .player-note {
+  text-wrap: balance;
   font-size: 0.875rem;
   color: var(--muted);
   max-width: 60ch;
@@ -437,6 +439,7 @@ main[id], section[id] { scroll-margin-top: 5.5rem; }
 .release-body { padding: 1.5rem; }
 .release-body h4 { font-size: 1.25rem; margin-bottom: 0.3rem; }
 .release-meta {
+  text-wrap: balance;
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -472,15 +475,6 @@ main[id], section[id] { scroll-margin-top: 5.5rem; }
 }
 
 /* --------------------------------------------------------- press quotes */
-
-.contact-note {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--muted);
-  margin-bottom: 0.9rem;
-}
 
 .section-press {
   background: var(--ink-3);
@@ -720,25 +714,23 @@ blockquote.pull footer { font-size: 0.8125rem; color: var(--gold); letter-spacin
 }
 .contact-card a { word-break: break-word; }
 
-.social-list {
+.contact-lines {
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
   margin: 0; padding: 0;
 }
-.social-list a {
-  display: inline-block;
+.contact-lines li + li { margin-top: 0.85rem; }
+.contact-lines a {
   font-size: 0.9375rem;
-  font-weight: 500;
-  text-decoration: none;
-  color: var(--cream);
-  border: 1px solid var(--line-control);
-  border-radius: 999px;
-  padding: 0.55rem 1.25rem;
-  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+  padding-block: 0.35rem;   /* hit area to 24px without shifting the line */
 }
-.social-list a:hover { border-color: var(--gold); color: var(--gold-bright); background: rgba(212, 162, 76, 0.08); }
+.contact-for {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
 
 /* --------------------------------------------------------- footer */
 
@@ -762,7 +754,7 @@ blockquote.pull footer { font-size: 0.8125rem; color: var(--gold); letter-spacin
   margin: 0;
 }
 .footer-legal, .footer-credit { font-size: 0.8125rem; color: var(--muted); margin: 0; }
-.footer-credit a { margin-left: 1rem; }
+.footer-credit a { margin-left: 1rem; padding-block: 0.4rem; }
 
 /* --------------------------------------------------------- lightbox */
 
@@ -821,6 +813,6 @@ blockquote.pull footer { font-size: 0.8125rem; color: var(--gold); letter-spacin
 
 /* Forced-colors (Windows High Contrast) safety net */
 @media (forced-colors: active) {
-  .btn, .social-list a, .gallery-item, .contact-card, .letter, .release { border: 1px solid CanvasText; }
+  .btn, .gallery-item, .contact-card, .letter, .release { border: 1px solid CanvasText; }
   .hero-scrim { display: none; }
 }
