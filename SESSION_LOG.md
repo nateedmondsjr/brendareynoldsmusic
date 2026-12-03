@@ -27,7 +27,7 @@ HTML, confirming the one-page structure. Working from the 2026-07-22 snapshot;
 | Contact form | Dropped — static hosting can't process a POST. Contact cards with `mailto:` instead, no third-party dependency |
 | Stale copy | Restructured as released catalogue. "Summer 2019 single" and "upcoming release" framing removed from page structure |
 | Contacts | Jachin James / Chameleon Ent. only. Nate Edmonds, Chris Clay and Traci Brown removed from contact blocks at the owner's request |
-| Phone numbers | All dropped. The only number on the old site (+1 215.529.5801) was Nate's |
+| Phone numbers | All dropped. The only number on the old site was a personal one and does not belong on a public page |
 
 Nate Edmonds is **retained in the biography** — the Galloway bio describes him
 as the musician who brought Positive Force to Joe & Sylvia Robinson's label.
