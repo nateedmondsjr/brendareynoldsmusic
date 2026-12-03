@@ -273,3 +273,27 @@ Mail DNS is complete. The only outstanding step is in the Cloudflare UI: the
 forwarding destination must confirm Cloudflare's verification email, then two
 routing rules (`info`, `booking`) plus the catch-all need creating. Until then
 the contact section renders correctly but mail does not route.
+
+## 2026-12-03 — Registrar cleanup
+
+The registrar account now holds **only the domain registration**. The old
+cPanel hosting plan was already gone from it, and an unused commerce product
+has been removed. Nothing else there is load-bearing.
+
+### Operational warning: do not let the registrar "repair" MX records
+
+A dormant **Email Forwarding** product still exists at the registrar. It cannot
+work — mail delivery is delegated to Cloudflare, and the MX records point at
+`route1/2/3.mx.cloudflare.net` exclusively. The product never sees a message.
+
+If the registrar offers to fix, restore or repair MX or DNS records "so email
+forwarding works again", **decline**. Accepting would repoint mail away from
+Cloudflare and break Email Routing. The MX records are not misconfigured; they
+are deliberately pointed elsewhere, and the registrar has no way to know that.
+
+The same applies to any "your email isn't working — click to fix" prompt.
+
+Before cancelling that forwarding product, open it and record its rules. It is
+the only surviving record of which addresses the old site published and where
+they forwarded, and may list addresses beyond `info@` and `booking@` that are
+still worth recreating in Cloudflare.
