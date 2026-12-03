@@ -231,10 +231,20 @@ worth adding but is not required; the canonical tag already resolves it.
    Hill label now published further up the same page contradicts it.
 5. **Operator cover art still missing** — never archived. See below.
 
-### Before cancelling the GoDaddy hosting
+### GoDaddy hosting — closed out
 
-The suspended cPanel account may still hold the originals that the Wayback
-Machine never captured: `operator3000x3000.png`, the Chameleon Entertainment
-logo, unwatermarked photography, and any mail left in the old mailboxes.
-Request a full cPanel backup **before** cancelling. Cancel the *hosting* only —
-never the domain registration, which now carries the Cloudflare delegation.
+The suspended cPanel account was still reachable (ports 2083 and 21 open, files
+almost certainly intact). **The owner decided on 2026-12-03 not to retrieve
+them.** Do not re-raise it.
+
+Consequences, accepted:
+
+- The **Operator cover art stays a typographic placeholder** permanently.
+- There is **no Chameleon Entertainment logo** asset.
+- Press photography keeps the "Traci with an I" watermark; the clean proofs are
+  not available.
+- Any mail left in the old mailboxes is gone.
+
+The hosting plan can be cancelled. **Cancel the hosting only — never the domain
+registration**, which carries the Cloudflare nameserver delegation and is paid
+through 2028-10-31.
