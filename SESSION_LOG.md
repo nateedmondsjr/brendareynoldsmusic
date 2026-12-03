@@ -681,3 +681,11 @@ focus target, noindex and shared stylesheet.
 - Six gallery captions are duplicates in pairs ("In the studio.", "Live in
   performance.", "With friends and collaborators."). Accessible names stay
   unique because the alt text differs.
+
+### Follow-up to pass 2
+
+Balancing the metas moved the break but left the separator leading the next
+line ("U.K. CLUB SINGLE" / "· FOUR MIXES"). Each separator is now bound to the
+word before it with a non-breaking space, so a line can only break after it.
+Checked at 1440 / 1100 / 768 / 480 / 375 / 320: no meta overflows, which is the
+failure mode the `h1` had.
