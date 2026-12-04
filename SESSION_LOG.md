@@ -893,3 +893,37 @@ The Spotify card shows "Only Baby (feat." cut off. That is Spotify's own
 (176px at 24rem), so Spotify scrolls it rather than truncating. Reaching 342px
 would need a panel around 550px wide, which is not worth it -- and our own track
 list already shows every title in full beside it.
+
+### Verified live
+
+`67d02e2` deployed quickly, unlike the previous commit. Checked against the live
+site, not the local files:
+
+| viewport | columns | panel right | cards right | |
+|----------|---------|-------------|-------------|---|
+| 1920 | 680 + 384 | 1512 | 1512 | aligned |
+| 1440 | 680 + 384 | 1272 | 1272 | aligned |
+| 1100 | 595 + 384 | 1056 | 1056 | aligned |
+
+`player is-live is-split` at all three, no horizontal overflow.
+
+### Closing state
+
+Working tree clean, `origin/main` at `67d02e2`, nothing unpushed.
+
+Lesson worth keeping from this round: the owner reported "still sits on bottom"
+and the first instinct was to call it a stale cache. It *was* a stale cache --
+but checking properly meant rendering the live page and looking at it, and that
+turned up a real flaw (the 112px dead strip) that no PASS/FAIL check had caught,
+because every check asserted behaviour and none asked whether the thing lined up
+with the page around it.
+
+Still open, unchanged:
+
+- **Which Spotify interruption is it?** Desktop application (a handoff, which
+  the sandbox does not fix) or browser tab (a mis-click, which it does)?
+- **Self-hosted audio** -- the only certain fix for the handoff and the only way
+  past the 30-second preview ceiling. Blocked on audio files.
+- **Images**: 3.55 MB, srcset unstarted, `label-we-got-the-funk-1979.png` needs
+  WebP not JPEG, `data-full` duplicates the thumbnail on all 16 gallery items,
+  `apple-touch-icon` points at the 499px cover.
