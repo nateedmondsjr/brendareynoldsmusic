@@ -1015,3 +1015,68 @@ wanted.
 Note: two `Session autosave` commits (`4e1fbfd`, `0465057`) captured this work
 and pushed it before it could be committed under a descriptive message. History
 not rewritten, since both were already on `origin/main`.
+
+## 2026-12-04 — Owner's cover pick, caption review, contact addresses
+
+### Cover swapped to the owner's choice
+
+Owner reviewed all sixteen generated variants and picked
+`round1-composition-2` -- the first-round composition, semi-realistic rather
+than the rubber-hose restyle. Swapped in as `b067a52`, 1000x1000 WebP, 119 KB.
+Alt text updated for the pose and the white gloves.
+
+Anatomy traced at full scale before shipping this time, per the lesson from the
+last round: both arms run unbroken from shoulder to hand, two hands total. No
+repeat of the extra limb.
+
+Known flaw, accepted: in the title, "OPERA" is cream and "T-O-R" turns gold,
+with the O partly behind her hair. That colour break is not a design choice, it
+is the model losing contrast against her head. Invisible at the 339px the tile
+renders at. Fixable with a targeted edit if it ever grates.
+
+### Art archive
+
+All sixteen generations plus the face reference now live outside the repo at
+`C:\Users\Admin\Pictures\brenda-operator-art\` (~82 MB), named by round. The
+2048px master is `operator-FINAL-master-2048.png` -- the only source big enough
+to upscale to the 3000x3000 Spotify and Apple want for single artwork. Not in
+git: too large, and nothing on the site references it.
+
+### Hold On To Love disc label caption
+
+Owner asked whether the `figcaption` "The disc label, carrying the Chameleon
+Entertainment mark." earns its place. It does not, and it is the odd one out:
+the page's other three captions all carry a photo credit, a date or an
+identification. This one restates what the alt text already says *and* what the
+paragraph directly above it just explained, so the Chameleon mark lands three
+times in a row. It also costs a screen reader user a double announcement, since
+`figcaption` is commonly used as the figure's accessible name and the detailed
+`alt` is read as well.
+
+Recommended deleting the line. Safe to remove -- the caption rule stands alone
+and the centred treatment comes from `.inline-figure-label`. **Not yet done**,
+left for the next change so it does not burn a deploy on its own.
+
+### Apex domain is fine
+
+A bare `brendareynoldsmusic.com` written into an email read as "not working."
+It was not the site: apex and `www` both return 200 and serve the real page,
+confirmed by title tag. Mail clients simply will not linkify text with no
+scheme. Nothing to fix here -- worth remembering before chasing a DNS ghost.
+
+### Open: published contact addresses are dark
+
+`booking@brendareynoldsmusic.com` and `info@brendareynoldsmusic.com` are both
+published in the contact section, but a verification step with the mail host is
+still outstanding and until it completes neither address delivers. The site is
+currently advertising two addresses that go nowhere. Worth confirming before
+anything drives traffic at the contact section.
+
+### Note on commit hygiene
+
+A `Session autosave` process in this environment commits and pushes
+working-tree changes on its own (`4e1fbfd`, `0465057` captured the cover art
+work under generic messages before it could be committed deliberately). History
+was not rewritten, since both were already on `origin/main`. Worth knowing: work
+here may land on the remote under an autosave message rather than a descriptive
+one.
