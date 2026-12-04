@@ -859,3 +859,37 @@ local files, and the same files are what is committed.
 - **Images**: 3.55 MB, srcset unstarted, `label-we-got-the-funk-1979.png` needs
   WebP not JPEG, `data-full` duplicates the thumbnail on all 16 gallery items,
   `apple-touch-icon` points at the 499px cover.
+
+## 2026-12-03 — Player panel fills the content column
+
+`67dc049` did reach the live site in the end (the Workers build was simply slow;
+nothing was wrong with it). But the owner was right that the right-hand side was
+wasted: the split grid carried `max-width: 62rem`, so inside the 1104px content
+column the panel stopped **112px short** of where the feature body above it and
+the release cards below it end. The panel lined up with nothing.
+
+Removed the cap on the split layout (`max-width: none` -- the 44rem cap belongs
+to the stacked layout only) and widened the panel from 22rem to 24rem. The
+panel's right edge now matches the rest of the page exactly:
+
+| viewport | columns | panel right | cards right |
+|----------|---------|-------------|-------------|
+| 1920 | 680 + 384 | 1512 | 1512 |
+| 1440 | 680 + 384 | 1272 | 1272 |
+| 1280 | 682 + 384 | 1192 | 1192 |
+| 1100 | 595 + 384 | 1056 | 1056 |
+| 992  | 499 + 384 |  952 |  952 |
+
+No horizontal overflow at any width; stacking below 62rem unchanged.
+
+Re-verified after the change: sticky still pins at 88, clicking track 3 plays and
+labels it "Pause ...", no console errors. Static, accessibility and layout suites
+all clean.
+
+### Not a bug: the clipped card title
+
+The Spotify card shows "Only Baby (feat." cut off. That is Spotify's own
+`Marquee_container`: the title needs 342px and the card gives it 144px at 22rem
+(176px at 24rem), so Spotify scrolls it rather than truncating. Reaching 342px
+would need a panel around 550px wide, which is not worth it -- and our own track
+list already shows every title in full beside it.

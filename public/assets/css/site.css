@@ -431,10 +431,12 @@ main[id], section[id] { scroll-margin-top: 5.5rem; }
 @media (min-width: 62rem) {
   .player.is-split .player-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 22rem;
+    grid-template-columns: minmax(0, 1fr) 24rem;
     gap: clamp(1.5rem, 3vw, 2.5rem);
     align-items: start;
-    max-width: 62rem;
+    /* Fills the content column so the panel's right edge lines up with the
+       release cards below it. The 44rem cap is for the stacked layout only. */
+    max-width: none;
   }
   .player.is-split .player-frame {
     position: sticky;
