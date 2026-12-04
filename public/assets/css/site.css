@@ -534,30 +534,6 @@ main[id], section[id] { scroll-margin-top: 5.5rem; }
 .release-body p { color: var(--muted); font-size: 0.9375rem; }
 .release-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.1rem; }
 
-.release-art-fallback {
-  aspect-ratio: 1 / 1;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  gap: 0.4rem;
-  background:
-    radial-gradient(circle at 30% 25%, rgba(212, 162, 76, 0.20), transparent 60%),
-    linear-gradient(145deg, var(--ink-3), var(--ink));
-  border-bottom: 1px solid var(--line-soft);
-}
-.fallback-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 700;
-  color: var(--cream);
-  letter-spacing: -0.02em;
-}
-.fallback-note {
-  font-size: 0.6875rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
 
 /* --------------------------------------------------------- press quotes */
 
