@@ -927,3 +927,91 @@ Still open, unchanged:
 - **Images**: 3.55 MB, srcset unstarted, `label-we-got-the-funk-1979.png` needs
   WebP not JPEG, `data-full` duplicates the thumbnail on all 16 gallery items,
   `apple-touch-icon` points at the 499px cover.
+
+## 2026-12-03 — Operator cover art
+
+The Operator tile had no art: it rendered a CSS placeholder
+(`.release-art-fallback`) with the title set in Fraunces. Owner asked for a
+cartoon of Brenda as an old-fashioned switchboard operator, with the title
+lettered into the image.
+
+### Character
+
+Asked for a Betty Boop. Declined that specific character -- active, enforced
+trademark, and this page carries streaming and store links, which is the use
+that draws a takedown. Built an original 1930s rubber-hose character instead,
+drawn from Brenda's own `cover-hold-on-to-love.jpg` close-up (cropped free of
+its baked-in text first, so the model did not copy that typography). Era and
+register without the exposure, and the likeness is hers rather than someone
+else's.
+
+When the owner later asked for more of that style, the same line held: the
+styling -- flat cel paint, even-weight ink line, rounded forms, noodle arms --
+is free to use; the face is not. Of four restyled variants the cutest had
+drifted into that character's actual design (oversized round eyes, button nose,
+bow lips, head-to-body ratio) and was rejected for the one that keeps Brenda's
+cheekbones, nose and lip shape.
+
+### Generation
+
+`google/nano-banana-2.1/edit` via fal, 2K square, face photo as the identity
+reference. Chosen over Seedream and GPT-Image for reference likeness plus
+in-image typography in one pass.
+
+### Three passes
+
+1. **Composition** -- four variants. Rejected one for title letters colliding
+   with her head, one for drifting sepia off the site palette. Picked on
+   likeness and on surviving downscale to tile size.
+2. **Detail** -- found white cartoon gloves with fingers merged into mittens
+   (also wrong: operators worked bare-handed) and an unresolved lower hand.
+   Fixed by targeted edit. One variant in that round silently reverted, so each
+   crop was checked rather than the model's claims trusted.
+3. **In-page** -- rendered the real page, both colour schemes, screenshotted the
+   tile in the grid, ran `pass1-a11y.js` clean.
+
+### The miss
+
+Shipped it, and the owner came back with *there are 3 hands in the image*. There
+were. Her shoulder ran to a hand near her waist, then a **separate** forearm
+continued to the hand on the shelf, plus the hand on the plug. The pass-2 "fix"
+had deleted a stray fingernail and declared it done -- the crop used to verify
+was tight enough to show the symptom and too tight to show the extra limb
+underneath it.
+
+Rebuilt rather than patched (style was changing anyway), with an explicit
+two-arms/two-hands constraint and sparser cords so limbs could not tangle.
+Verified by tracing each arm unbroken from its own shoulder at full resolution.
+
+Same shape as the last round's lesson, one level down: that time a PASS/FAIL
+check missed what looking at the page caught; this time looking at the *right
+region* missed what looking at the *whole figure* caught. Zoom to confirm a
+detail, but judge anatomy at the scale the limb actually spans.
+
+### Title text kept
+
+Owner floated dropping the `<h4>Operator</h4>` as redundant now the word is in
+the art. Kept it: the We Got The Funk 3000 cover also has its title baked in and
+still carries its `h4`, so dropping only this one breaks a pattern already on the
+page. It is also a real heading -- screen readers navigate by heading, and image
+text is not selectable, searchable or translatable.
+
+### Shipped
+
+| file | change |
+|------|--------|
+| `public/assets/img/cover-operator.webp` | new, 1000x1000, 98 KB |
+| `public/index.html` | placeholder tile to `<img>` + alt; `image` added to the Operator JSON-LD |
+| `public/assets/css/site.css` | 24 dead `.release-art-fallback` lines removed |
+
+WebP not JPEG: 98 KB against 248 KB at matched quality, and JPEG rings visibly
+around flat colour and hard black outlines. Image payload now ~3.67 MB.
+
+Full-resolution 2048px master lives outside the repo in the session scratchpad;
+it is the only source large enough to upscale to the 3000x3000 that Spotify and
+Apple Music want, so it needs copying somewhere durable if that artwork is ever
+wanted.
+
+Note: two `Session autosave` commits (`4e1fbfd`, `0465057`) captured this work
+and pushed it before it could be committed under a descriptive message. History
+not rewritten, since both were already on `origin/main`.
